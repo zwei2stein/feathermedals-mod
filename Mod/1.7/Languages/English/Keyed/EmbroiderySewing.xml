@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+    <!-- ===== Slots ===== -->
+
+    <TribalTrophies_Embroidery_Sewing_Slot_Front>front</TribalTrophies_Embroidery_Sewing_Slot_Front>
+    <TribalTrophies_Embroidery_Sewing_Slot_Back>back</TribalTrophies_Embroidery_Sewing_Slot_Back>
+
+    <!-- ===== Float menu (right click on clothing) ===== -->
+
+    <!-- opens the list of embroideries that fit -->
+    <TribalTrophies_Embroidery_Sewing_Sew_Label>sew embroidery onto {APPAREL} ({SLOT})</TribalTrophies_Embroidery_Sewing_Sew_Label>
+    <TribalTrophies_Embroidery_Sewing_Unstitch_Label>unstitch {EMBROIDERY} ({SLOT})</TribalTrophies_Embroidery_Sewing_Unstitch_Label>
+    <TribalTrophies_Embroidery_Sewing_NoBench>no free tailoring bench</TribalTrophies_Embroidery_Sewing_NoBench>
+    <!-- god mode list -->
+    <TribalTrophies_Embroidery_Sewing_NoCandidates>No embroidery fits.</TribalTrophies_Embroidery_Sewing_NoCandidates>
+
+    <!-- ===== Inspect pane, trophy tabs ===== -->
+
+    <TribalTrophies_Embroidery_Sewing_Inspect_Slot>{SLOT}: {EMBROIDERY}</TribalTrophies_Embroidery_Sewing_Inspect_Slot>
+    <TribalTrophies_Embroidery_Sewing_SewnOn>Sewn on {APPAREL} ({SLOT})</TribalTrophies_Embroidery_Sewing_SewnOn>
+
+    <!-- ===== Stat explanation ===== -->
+
+    <TribalTrophies_Embroidery_Sewing_StatsReport_Sewn>Sewn embroideries</TribalTrophies_Embroidery_Sewing_StatsReport_Sewn>
+
+</LanguageData>

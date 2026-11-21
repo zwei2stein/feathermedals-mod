@@ -16,6 +16,11 @@ namespace TribalTrophies
         public static JobDef TribalTrophies_PresentTrophySpeech;
         public static JobDef TribalTrophies_Job_AwaitAdorning;
 
+        // Embroidery sewing
+
+        public static JobDef TribalTrophies_Embroidery_Job_Sew;
+        public static JobDef TribalTrophies_Embroidery_Job_Unstitch;
+
         // Trophy kinds
 
         public static TrophyKindDef TribalTrophies_TrophyKind_Embroidery;

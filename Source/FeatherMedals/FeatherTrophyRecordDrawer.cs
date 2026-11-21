@@ -79,6 +79,11 @@ public class FeatherTrophyRecordDrawer : TrophyRowDrawer
         if (honoring != null)
             UIHelper.LayoutLine(honoring, GameFont.Tiny, Color.white, TextAnchor.MiddleLeft, area, ref curY, draw, TrophyUIStyle.RowLineGap);
 
+        // Sewn onto clothing
+        var sewnOn = SewnEmbroideryUtility.SewnOnLabel(_trophy);
+        if (sewnOn != null)
+            UIHelper.LayoutLine(sewnOn, GameFont.Tiny, TrophyUIStyle.MutedColor, TextAnchor.MiddleLeft, area, ref curY, draw, TrophyUIStyle.RowLineGap);
+
         Text.Font = GameFont.Tiny;
         if (_trophy.HasTale)
         {

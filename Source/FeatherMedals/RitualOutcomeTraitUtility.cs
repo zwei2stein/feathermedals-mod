@@ -137,7 +137,7 @@ public static class RitualOutcomeTraitUtility
         if (def == null)
             return;
 
-        var trophyCount = pawn.apparel.WornApparel.Count(a => a is AwardedTrophy other && other.Kind == kind);
+        var trophyCount = AwardedTrophyUtility.WornCount(pawn, kind);
         var targetDegree = kind.DecoratedDegreeFor(trophyCount);
         if (targetDegree < 0)
             return;

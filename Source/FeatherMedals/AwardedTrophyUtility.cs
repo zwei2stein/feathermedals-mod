@@ -29,6 +29,11 @@ public static class AwardedTrophyUtility
             if (worn[i] is AwardedTrophy trophy && trophy.Kind == kind)
                 count++;
         }
+        foreach (var sewn in SewnEmbroideryUtility.SewnOnWorn(pawn))
+        {
+            if (sewn.Kind == kind)
+                count++;
+        }
         return count;
     }
 

@@ -98,6 +98,9 @@ public static class TrophyRenderUtility
             if (worn[i] is AwardedTrophy)
                 return true;
         }
+        // sewn onto clothing
+        foreach (var _ in SewnEmbroideryUtility.SewnOnWorn(pawn))
+            return true;
         return false;
     }
 }

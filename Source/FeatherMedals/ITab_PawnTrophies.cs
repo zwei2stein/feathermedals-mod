@@ -76,6 +76,11 @@ namespace TribalTrophies
 
             foreach (var kind in TrophyKindDef.AllInUiOrder)
             {
+                foreach (var sewn in SewnEmbroideryUtility.SewnOnWorn(pawn))
+                {
+                    if (sewn.Kind == kind)
+                        rows.Add(new FeatherTrophyRecordDrawer(sewn));
+                }
                 foreach (var featherTrophy in pawn.apparel.WornApparel.OfType<AwardedTrophy>())
                 {
                     if (featherTrophy.Kind == kind)

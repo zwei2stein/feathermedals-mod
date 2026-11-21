@@ -11,10 +11,21 @@ public class ITab_TrophyRecord : ITab_TrophyRows
 
     // the selected trophy, or the embroidery a rug is made of
     private AwardedTrophy SelTrophy => SelThing as AwardedTrophy ?? (SelThing as Building_EmbroideryRug)?.Embroidery;
+    
+    private CompSewnEmbroideries SelSewn => (SelThing as ThingWithComps)?.GetComp<CompSewnEmbroideries>();
 
     protected override List<ITrophyRecordRow> Rows()
     {
         var rows = new List<ITrophyRecordRow>();
+
+        var sewn = SelSewn;
+        if (sewn != null)
+        {
+            foreach (var (_, embroidery) in sewn.Sewn)
+                rows.Add(new FeatherTrophyRecordDrawer(embroidery, verbose: true));
+            return rows;
+        }
+
         var featherTrophy = SelTrophy;
         if (featherTrophy == null)
             return rows;
@@ -27,5 +38,17 @@ public class ITab_TrophyRecord : ITab_TrophyRows
         return rows;
     }
 
-    protected override string Header(int rowCount) => SelTrophy?.Kind?.labelShort.CapitalizeFirst();
+    protected override string Header(int rowCount)
+    {
+        var trophy = SelTrophy;
+        if (trophy == null && SelSewn != null)
+        {
+            foreach (var (_, embroidery) in SelSewn.Sewn)
+            {
+                trophy = embroidery;
+                break;
+            }
+        }
+        return trophy?.Kind?.labelShort.CapitalizeFirst();
+    }
 }

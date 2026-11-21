@@ -41,6 +41,18 @@
 		<honorCeremonyBonus>0.25</honorCeremonyBonus>
 		<honorTrophyQualityBonus>0.25</honorTrophyQualityBonus>
 
+		<clothingSewing>
+			<workType>Tailoring</workType>
+			<skill>Crafting</skill>
+			<sewTicks>1500</sewTicks>
+			<unstitchTicks>600</unstitchTicks>
+			<skillXp>100</skillXp>
+			<!-- outfit choice: score added to the clothing for each sewn embroidery, so the honoree keeps wearing it -->
+			<apparelScoreOffset>1</apparelScoreOffset>
+			<effecter>Tailor</effecter>
+			<sound>Recipe_Tailor</sound>
+		</clothingSewing>
+
 		<!-- follows sash diagonally over body, starting at shoulder, tuned in mod settings -->
 		<layoutWorkerClass>TribalTrophies.TrophyLayoutWorker_Embroideries</layoutWorkerClass>
 

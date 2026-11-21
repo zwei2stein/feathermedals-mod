@@ -43,6 +43,9 @@ public class TrophyKindDef : Def
     // NPC pawns spawning with this kind, none = never
     public TrophyNpcGeneration npcGeneration;
 
+    // adorned trophies can be sewn onto clothing at a tailoring bench, none = never
+    public TrophyClothingSewing clothingSewing;
+
     [Unsaved] private TrophyLayoutWorker layoutWorkerInt;
 
     public TrophyLayoutWorker LayoutWorker
@@ -137,6 +140,12 @@ public class TrophyKindDef : Def
         {
             foreach (var error in npcGeneration.ConfigErrors())
                 yield return $"{nameof(npcGeneration)}: {error}";
+        }
+
+        if (clothingSewing != null)
+        {
+            foreach (var error in clothingSewing.ConfigErrors())
+                yield return $"{nameof(clothingSewing)}: {error}";
         }
 
         if (honorCeremonyBonus < 0f)
