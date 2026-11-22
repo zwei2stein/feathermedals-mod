@@ -4,7 +4,7 @@
     <RecipeDef ParentName="TribalTrophies_Trophy_Embroidery_SimpleRecipeBase">
         <defName>TribalTrophies_Trophy_Embroidery_Recipe_BadgeOfTheHeir</defName>
         <label>embroidery: badge of the heir</label>
-        <jobString>Crafting an embroidery depicting badge of the heir.</jobString>
+        <jobString>Crafting an embroidery depicting the badge of the heir.</jobString>
         <products>
             <TribalTrophies_Trophy_Embroidery_BadgeOfTheHeir>1</TribalTrophies_Trophy_Embroidery_BadgeOfTheHeir>
         </products>

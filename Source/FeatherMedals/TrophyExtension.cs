@@ -62,8 +62,10 @@ public class TrophyExtension : DefModExtension
             yield return $"{nameof(honorOnAdorning)} {honorOnAdorning} is negative";
         if (honorOnAdorning > 0 && honorFaction == null)
             yield return $"{nameof(honorOnAdorning)} is set but {nameof(honorFaction)} is missing (typo, or faction from a mod that is not loaded?)";
-        if (honorFaction != null && honorFaction.RoyalTitlesAwardableInSeniorityOrderForReading.Count == 0)
-            yield return $"{nameof(honorFaction)} {honorFaction.defName} has no royal titles, it cannot hold honor";
+        // the plain def field: config errors run on parallel threads, and the faction's title list is a lazy cache
+        // that another thread may be filling at that moment (seen empty here once, fine in game)
+        if (honorFaction != null && honorFaction.royalTitleTags.NullOrEmpty())
+            yield return $"{nameof(honorFaction)} {honorFaction.defName} has no royal title tags, it cannot hold honor";
     }
 
     private static IEnumerable<string> CheckList(List<TrophyDynamicTrait> list, string listName)

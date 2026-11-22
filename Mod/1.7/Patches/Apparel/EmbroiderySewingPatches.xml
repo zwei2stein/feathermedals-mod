@@ -361,43 +361,31 @@
     </Operation>
 
     <Operation Class="PatchOperationConditional">
-        <xpath>/Defs/ThingDef[defName="Apparel_Parka" or defName="Apparel_Duster" or defName="Apparel_Jacket" or defName="Apparel_FlakVest" or defName="Apparel_FlakJacket" or defName = "Apparel_Robe"]/apparel/renderNodeProperties</xpath>
+        <xpath>/Defs/ThingDef[defName="Apparel_Parka" or defName="Apparel_Duster" or defName="Apparel_Jacket" or defName="Apparel_FlakVest" or defName="Apparel_FlakJacket" or defName = "Apparel_Robe"]/apparel[not(renderNodeProperties)]</xpath>
         <match Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="Apparel_Parka" or defName="Apparel_Duster" or defName="Apparel_Jacket" or defName="Apparel_FlakVest" or defName="Apparel_FlakJacket" or defName = "Apparel_Robe"]/apparel/renderNodeProperties</xpath>
+            <xpath>/Defs/ThingDef[defName="Apparel_Parka" or defName="Apparel_Duster" or defName="Apparel_Jacket" or defName="Apparel_FlakVest" or defName="Apparel_FlakJacket" or defName = "Apparel_Robe"]/apparel[not(renderNodeProperties)]</xpath>
             <value>
-                <li Class="TribalTrophies.PawnRenderNodeProperties_SewnEmbroidery">
-                    <debugLabel>Sewn embroidery (front)</debugLabel>
-                    <parentTagDef>ApparelBody</parentTagDef>
-                    <overrideMeshSize>1</overrideMeshSize>
-                    <slot>Front</slot>
-                </li>
-                <li Class="TribalTrophies.PawnRenderNodeProperties_SewnEmbroidery">
-                    <debugLabel>Sewn embroidery (back)</debugLabel>
-                    <parentTagDef>ApparelBody</parentTagDef>
-                    <overrideMeshSize>1</overrideMeshSize>
-                    <slot>Back</slot>
-                </li>
+                <renderNodeProperties />
             </value>
         </match>
-        <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="Apparel_Parka" or defName="Apparel_Duster" or defName="Apparel_Jacket" or defName="Apparel_FlakVest" or defName="Apparel_FlakJacket" or defName = "Apparel_Robe"]/apparel</xpath>
-            <value>
-                <renderNodeProperties>
-                    <li Class="TribalTrophies.PawnRenderNodeProperties_SewnEmbroidery">
-                        <debugLabel>Sewn embroidery (front)</debugLabel>
-                        <parentTagDef>ApparelBody</parentTagDef>
-                        <overrideMeshSize>1</overrideMeshSize>
-                        <slot>Front</slot>
-                    </li>
-                    <li Class="TribalTrophies.PawnRenderNodeProperties_SewnEmbroidery">
-                        <debugLabel>Sewn embroidery (back)</debugLabel>
-                        <parentTagDef>ApparelBody</parentTagDef>
-                        <overrideMeshSize>1</overrideMeshSize>
-                        <slot>Back</slot>
-                    </li>
-                </renderNodeProperties>
-            </value>
-        </nomatch>
+    </Operation>
+
+    <Operation Class="PatchOperationAdd">
+        <xpath>/Defs/ThingDef[defName="Apparel_Parka" or defName="Apparel_Duster" or defName="Apparel_Jacket" or defName="Apparel_FlakVest" or defName="Apparel_FlakJacket" or defName = "Apparel_Robe"]/apparel/renderNodeProperties</xpath>
+        <value>
+            <li Class="TribalTrophies.PawnRenderNodeProperties_SewnEmbroidery">
+                <debugLabel>Sewn embroidery (front)</debugLabel>
+                <parentTagDef>ApparelBody</parentTagDef>
+                <overrideMeshSize>1</overrideMeshSize>
+                <slot>Front</slot>
+            </li>
+            <li Class="TribalTrophies.PawnRenderNodeProperties_SewnEmbroidery">
+                <debugLabel>Sewn embroidery (back)</debugLabel>
+                <parentTagDef>ApparelBody</parentTagDef>
+                <overrideMeshSize>1</overrideMeshSize>
+                <slot>Back</slot>
+            </li>
+        </value>
     </Operation>
 
     <Operation Class="PatchOperationAddModExtension">

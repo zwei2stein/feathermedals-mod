@@ -4,7 +4,7 @@
 	<ThingDef ParentName="TribalTrophies_Embroidery_BaseSimple">
 		<defName>TribalTrophies_Trophy_Embroidery_BadgeOfTheHeir</defName>
 		<label>embroidery: badge of the heir</label>
-		<description>Embroidery depicting badge of the heir, a silver spoon, awarded to a child with bright future.</description>
+		<description>Embroidery depicting the badge of the heir, a silver spoon, awarded to a child with bright future.</description>
 		<graphicData>
 			<texPath>Things/Embroideries/BadgeOfTheHeir</texPath>
 		</graphicData>
