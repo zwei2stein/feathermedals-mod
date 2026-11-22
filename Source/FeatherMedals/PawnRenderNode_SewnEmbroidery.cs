@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.Globalization;
+using System.Text;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -140,6 +142,65 @@ public class PawnRenderNodeWorker_SewnEmbroidery : PawnRenderNodeWorker
             ? l[0] + (l[2] - l[1]) * x + (l[1] - l[0]) * z
             : l[0] + (l[3] - l[0]) * x + (l[2] - l[3]) * z;
     }
+}
+
+public static class SewnEmbroideryDebugTools
+{
+    public static void LogFor(CompSewnEmbroideries comp, Pawn wearer)
+    {
+        var bodyType = wearer.story?.bodyType;
+        var root = wearer.Drawer?.renderer?.renderTree?.rootNode;
+        if (bodyType == null || root == null)
+        {
+            Log.Warning($"[Tribal Trophies] {wearer.LabelShort} has no body type or render tree, nothing to log.");
+            return;
+        }
+
+        var sb = new StringBuilder();
+        AppendSlots(root, comp.parent, wearer, bodyType, sb);
+        if (sb.Length == 0)
+            sb.Append($"No sewn embroidery drawn on {comp.parent.LabelShort}.");
+        Log.Message($"[Tribal Trophies] Embroidery placement, {wearer.LabelShort}:\n{sb}");
+        GUIUtility.systemCopyBuffer = sb.ToString();
+    }
+
+    private static void AppendSlots(PawnRenderNode node, Thing apparel, Pawn wearer, BodyTypeDef bodyType,
+        StringBuilder sb)
+    {
+        if (node is PawnRenderNode_SewnEmbroidery sewn && sewn.apparel == apparel && sewn.Embroidery != null &&
+            sewn.SlotProps != null)
+        {
+            var parms = new PawnDrawParms
+            {
+                pawn = wearer,
+                facing = sewn.Slot == EmbroiderySlot.Front ? Rot4.South : Rot4.North,
+                rotDrawMode = RotDrawMode.Fresh,
+                flags = PawnRenderFlags.Headgear | PawnRenderFlags.Clothes
+            };
+            sewn.GetTransform(parms, out var nodeOffset, out var pivot, out var rotation, out var nodeScale);
+
+            // where the mesh center ends up (see PawnRenderTree.ComputeMatrix), which is the slot offset without debug changes
+            var offset = nodeOffset + pivot - rotation * Vector3.Scale(nodeScale, pivot);
+            var scale = nodeScale.x / sewn.Props.drawSize.x;
+            var slot = sewn.Slot == EmbroiderySlot.Front ? "front" : "back";
+
+            sb.AppendLine($"{apparel.def.defName} <{slot}> <bodyTypes>:");
+            sb.AppendLine("<li>");
+            sb.AppendLine($"\t<bodyType>{bodyType.defName}</bodyType>");
+            sb.AppendLine($"\t<scale>{Format(scale)}</scale>");
+            sb.AppendLine($"\t<offset>({Format(offset.x)}, {Format(offset.y)}, {Format(offset.z)})</offset>");
+            sb.AppendLine("</li>");
+            if (sewn.debugAngleOffset != 0f)
+                sb.AppendLine($"Debug angle {Format(sewn.debugAngleOffset)} is not part of the slot.");
+        }
+
+        if (node.children == null)
+            return;
+        foreach (var child in node.children)
+            AppendSlots(child, apparel, wearer, bodyType, sb);
+    }
+    
+    private static string Format(float value) => value.ToString("0.###", CultureInfo.InvariantCulture);
 }
 
 public class PawnRenderSubWorker_SewnEmbroidery : PawnRenderSubWorker

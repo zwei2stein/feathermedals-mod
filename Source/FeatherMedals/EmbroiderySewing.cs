@@ -303,7 +303,7 @@ public class CompSewnEmbroideries : ThingComp, IThingHolder
             yield break;
 
         foreach (var slot in (List<EmbroiderySlot>)[EmbroiderySlot.Front, EmbroiderySlot.Back])
-        {
+    {
             var candidates = new List<AwardedTrophy>();
             foreach (var trophy in SewnEmbroideryUtility.CandidatesOnMap(clothing.Map))
             {
@@ -341,7 +341,7 @@ public class CompSewnEmbroideries : ThingComp, IThingHolder
             {
                 yield return new FloatMenuOption($"{label}: {reason}", null);
                 continue;
-            }
+    }
 
             var slotLocal = slot;
             yield return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption(label, () =>
@@ -371,6 +371,19 @@ public class CompSewnEmbroideries : ThingComp, IThingHolder
                 action = () => Find.WindowStack.Add(new FloatMenu(SewnEmbroideryUtility.InstantUnstitchOptions(this)))
             };
         }
+    }
+
+    // dev mode: log the final values after fiddling with rendering as XML
+    public override IEnumerable<Gizmo> CompGetWornGizmosExtra()
+    {
+        if (!Prefs.DevMode || !AnySewn || parent is not Apparel { Wearer: { } wearer })
+            yield break;
+
+        yield return new Command_Action
+        {
+            defaultLabel = "DEV: Log embroidery placement",
+            action = () => SewnEmbroideryDebugTools.LogFor(this, wearer)
+        };
     }
 
     public override void PostExposeData()

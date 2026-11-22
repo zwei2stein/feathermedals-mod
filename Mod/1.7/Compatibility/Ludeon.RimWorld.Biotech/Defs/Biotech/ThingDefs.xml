@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+	<ThingDef ParentName="TribalTrophies_Embroidery_BaseSimple">
+		<defName>TribalTrophies_Trophy_Embroidery_BadgeOfTheHeir</defName>
+		<label>embroidery: badge of the heir</label>
+		<description>Embroidery depicting badge of the heir, a silver spoon, awarded to a child with bright future.</description>
+		<graphicData>
+			<texPath>Things/Embroideries/BadgeOfTheHeir</texPath>
+		</graphicData>
+		<equippedStatOffsets>
+			<LearningRateFactor>0.10</LearningRateFactor>
+			<EBSG_GrowthPointRate MayRequire="EBSG.Framework">0.05</EBSG_GrowthPointRate>
+			<VEF_GrowthPointMultiplier MayRequire="OskarPotocki.VanillaFactionsExpanded.Core">0.05</VEF_GrowthPointMultiplier>
+			<GlobalLearningFactor>0.10</GlobalLearningFactor>
+			<XylLearnFactorPassionNone MayRequire="Xylthixlm.Xenotypes">0.10</XylLearnFactorPassionNone>
+		</equippedStatOffsets>
+		<modExtensions>
+			<li Class="TribalTrophies.TrophyExtension">
+				<kind>TribalTrophies_TrophyKind_Embroidery</kind>
+				<removesTraits>
+					<li>
+						<trait>SlowLearner</trait>
+						<chance>0.05</chance>
+					</li>
+				</removesTraits>
+				<addsTraits>
+					<li>
+						<trait>FastLearner</trait>
+						<chance>0.1</chance>
+					</li>
+					<li>
+						<trait>GreatMemory</trait>
+						<chance>0.1</chance>
+					</li>
+				</addsTraits>
+			</li>
+		</modExtensions>
+		<uiOrder>20</uiOrder>
+	</ThingDef>
+
+</Defs>

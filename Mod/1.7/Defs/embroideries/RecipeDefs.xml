@@ -368,7 +368,7 @@
 			</li>
 			<li>
 				<filter>
-					<thingDefs><li>Rice</li></thingDefs>
+					<thingDefs><li>RawRice</li></thingDefs>
 				</filter>
 				<count>50</count>
 			</li>
@@ -390,7 +390,7 @@
 		<fixedIngredientFilter>
 			<thingDefs>
 				<li>Gold</li>
-				<li>Rice</li>
+				<li>RawRice</li>
 				<li>Cloth</li>
 				<li>Dye</li>
 			</thingDefs>

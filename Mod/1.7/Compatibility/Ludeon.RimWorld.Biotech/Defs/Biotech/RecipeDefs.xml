@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+    
+    <RecipeDef ParentName="TribalTrophies_Trophy_Embroidery_SimpleRecipeBase">
+        <defName>TribalTrophies_Trophy_Embroidery_Recipe_BadgeOfTheHeir</defName>
+        <label>embroidery: badge of the heir</label>
+        <jobString>Crafting an embroidery depicting badge of the heir.</jobString>
+        <products>
+            <TribalTrophies_Trophy_Embroidery_BadgeOfTheHeir>1</TribalTrophies_Trophy_Embroidery_BadgeOfTheHeir>
+        </products>
+        <ingredients>
+            <li>
+                <filter>
+                    <thingDefs><li>Silver</li></thingDefs>
+                </filter>
+                <count>10</count> <!-- actually 100 -->
+            </li>
+            <li>
+                <filter>
+                    <thingDefs>
+                        <li>Hyperweave</li>
+                    </thingDefs>
+                </filter>
+                <count>50</count>
+            </li>
+            <li>
+                <filter>
+                    <thingDefs><li>Dye</li></thingDefs>
+                </filter>
+                <count>10</count>
+            </li>
+        </ingredients>
+        <fixedIngredientFilter>
+            <thingDefs>
+                <li>Silver</li>
+                <li>Hyperweave</li>
+                <li>Dye</li>
+            </thingDefs>
+        </fixedIngredientFilter>
+    </RecipeDef>
+
+    
+</Defs>
