@@ -153,6 +153,18 @@ public class TrophyKindDef : Def
         if (honorTrophyQualityBonus < 0f)
             yield return $"{nameof(honorTrophyQualityBonus)} {honorTrophyQualityBonus} is negative";
 
+        foreach (var trophy in DefDatabase<ThingDef>.AllDefsListForReading)
+        {
+            if (trophy.apparel == null || AwardedTrophyUtility.KindOf(trophy) != this)
+                continue;
+
+            var stages = trophy.apparel.developmentalStageFilter;
+            if ((stages & DevelopmentalStage.Baby) != 0)
+                yield return $"{trophy.defName}: developmentalStageFilter has Baby, babies are never adorned";
+            if ((stages & DevelopmentalStage.Child) != 0 && (stages & DevelopmentalStage.Adult) == 0)
+                yield return $"{trophy.defName}: developmentalStageFilter has Child without Adult, it must stay wearable when the child grows up";
+        }
+
         if (decoratedTrait != null && decoratedThresholds.NullOrEmpty())
             yield return $"{nameof(decoratedTrait)} {decoratedTrait.defName} has no {nameof(decoratedThresholds)}";
 

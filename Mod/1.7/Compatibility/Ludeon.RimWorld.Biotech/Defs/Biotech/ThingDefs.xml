@@ -15,6 +15,9 @@
 			<GlobalLearningFactor>0.10</GlobalLearningFactor>
 			<XylLearnFactorPassionNone MayRequire="Xylthixlm.Xenotypes">0.10</XylLearnFactorPassionNone>
 		</equippedStatOffsets>
+		<apparel>
+			<developmentalStageFilter>Child, Adult</developmentalStageFilter>
+		</apparel>
 		<modExtensions>
 			<li Class="TribalTrophies.TrophyExtension">
 				<kind>TribalTrophies_TrophyKind_Embroidery</kind>

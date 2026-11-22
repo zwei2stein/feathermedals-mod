@@ -8,9 +8,12 @@ namespace TribalTrophies;
 
 public static class NpcHistoryUtility
 {
-    public static EventTime RandomPastEvent(Faction placeFaction, params Pawn[] pawns)
+    public static EventTime RandomPastEvent(Faction placeFaction, params Pawn[] pawns) =>
+        RandomPastEvent(placeFaction, false, pawns);
+
+    public static EventTime RandomPastEvent(Faction placeFaction, bool fromChildhood, params Pawn[] pawns)
     {
-        var tick = RandomPastTick(pawns);
+        var tick = RandomPastTick(fromChildhood, pawns);
         var settlements = Settlements(placeFaction);
 
         if (settlements.Count == 0)
@@ -20,27 +23,27 @@ public static class NpcHistoryUtility
         return new EventTime(tick, settlement.Tile, settlement);
     }
 
-    public static int RandomPastTick(params Pawn[] pawns)
+    public static int RandomPastTick(bool fromChildhood, params Pawn[] pawns)
     {
         var nowAbs = (long)GenTicks.TicksAbs;
         var nowGame = GenTicks.TicksGame;
 
-        // the latest adulthood of the given pawns; a missing pawn does not limit it
-        long? adultAbs = null;
+        // the latest adulthood (or childhood) start of the given pawns; a missing pawn does not limit it
+        long? startAbs = null;
         foreach (var pawn in pawns)
         {
             if (pawn?.ageTracker == null)
                 continue;
-            var becameAdult = pawn.ageTracker.BirthAbsTicks + pawn.ageTracker.AdultMinAgeTicks;
-            if (adultAbs == null || becameAdult > adultAbs.Value)
-                adultAbs = becameAdult;
+            var started = pawn.ageTracker.BirthAbsTicks + (fromChildhood ? ChildStartAgeTicks(pawn) : pawn.ageTracker.AdultMinAgeTicks);
+            if (startAbs == null || started > startAbs.Value)
+                startAbs = started;
         }
-        if (adultAbs == null)
+        if (startAbs == null)
             return nowGame;
 
-        var pickedAbs = adultAbs.Value >= nowAbs
+        var pickedAbs = startAbs.Value >= nowAbs
             ? nowAbs
-            : adultAbs.Value + (long)(Rand.Value * (nowAbs - adultAbs.Value));
+            : startAbs.Value + (long)(Rand.Value * (nowAbs - startAbs.Value));
 
         return (int)(nowGame - (nowAbs - pickedAbs));
     }

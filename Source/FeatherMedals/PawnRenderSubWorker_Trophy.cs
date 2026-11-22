@@ -42,7 +42,7 @@ public class PawnRenderSubWorker_Trophy : PawnRenderSubWorker
             return;
         }
 
-        scale *= layout.Scale;
+        scale *= layout.Scale * layout.SizeFactor(parms);
     }
     
     public override void TransformRotation(PawnRenderNode node, PawnDrawParms parms, ref Quaternion rotation)

@@ -86,8 +86,8 @@
                         </li>
                         <li>
                             <bodyType>Fat</bodyType>
-                            <scale>0.488</scale>
-                            <offset>(0, 0, -0.073)</offset>
+                            <scale>0.41</scale>
+                            <offset>(0, 0, -0.038)</offset>
                         </li>
                         <li>
                             <bodyType>Thin</bodyType>
@@ -96,8 +96,8 @@
                         </li>
                         <li>
                             <bodyType>Female</bodyType>
-                            <scale>0.316</scale>
-                            <offset>(0, 0, -0.128)</offset>
+                            <scale>0.275</scale>
+                            <offset>(0, 0, -0.048)</offset>
                         </li>
                         <li>
                             <bodyType>Male</bodyType>

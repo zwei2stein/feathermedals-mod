@@ -185,9 +185,9 @@ public class CompSewnEmbroideries : ThingComp, IThingHolder
         if (!embroidery.IsAdorned || embroidery.Kind?.clothingSewing == null)
             return false;
 
-        // biocoded to a living honoree only
+        // biocoded to a living honoree only; adult, nothing is sewn onto clothing for children
         var owner = embroidery.AdornedPawn.Pawn;
-        if (owner == null || owner.Dead || owner.Discarded)
+        if (owner == null || owner.Dead || owner.Discarded || !owner.DevelopmentalStage.Adult())
             return false;
 
         var biocode = Biocode;

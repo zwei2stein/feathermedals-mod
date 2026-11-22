@@ -6,12 +6,15 @@ namespace TribalTrophies;
 
 public static class NpcGenerationUtility
 {
-    
-    public static bool IsGeneratedNpc(Pawn pawn)
+
+    public static bool IsGeneratedNpc(Pawn pawn, bool allowChildren = false)
     {
         if (pawn == null || pawn.Dead || pawn.ageTracker == null)
             return false;
-        if (!pawn.RaceProps.Humanlike || !pawn.DevelopmentalStage.Adult())
+        if (!pawn.RaceProps.Humanlike)
+            return false;
+        var stage = pawn.DevelopmentalStage;
+        if (!stage.Adult() && !(allowChildren && stage.Child()))
             return false;
         return pawn.Faction is not { IsPlayer: true };
     }

@@ -135,7 +135,8 @@ public static class NpcTrophyGenerator
         var npc = kind.npcGeneration;
         if (npc == null || !npc.SettingsWorker.Generate)
             return false;
-        if (!NpcGenerationUtility.IsGeneratedNpc(pawn))
+        // children too, their childhood backstory decides below
+        if (!NpcGenerationUtility.IsGeneratedNpc(pawn, true))
             return false;
         if (pawn.apparel == null || pawn.story == null || pawn.skills == null)
             return false;
@@ -286,7 +287,9 @@ public static class NpcTrophyGenerator
             var defs = new List<ThingDef>();
             foreach (var def in FeatherTrophyDefs)
             {
-                if (AwardedTrophyUtility.KindOf(def) == kind && ApparelUtility.HasPartsToWear(pawn, def))
+                // children only get trophies children can wear
+                if (AwardedTrophyUtility.KindOf(def) == kind && ApparelUtility.HasPartsToWear(pawn, def)
+                    && (def.apparel.developmentalStageFilter & pawn.DevelopmentalStage) != 0)
                     defs.Add(def);
             }
             if (defs.Count == 0)
@@ -358,7 +361,9 @@ public static class NpcTrophyGenerator
             return null;
         }
 
-        featherTrophy.adorned = NpcHistoryUtility.RandomPastEvent(pawn.Faction, pawn);
+        // trophies children can wear may date from the pawn's childhood
+        var fromChildhood = (def.apparel.developmentalStageFilter & DevelopmentalStage.Child) != 0;
+        featherTrophy.adorned = NpcHistoryUtility.RandomPastEvent(pawn.Faction, fromChildhood, pawn);
         var presenter = pool.Count > 0 ? pool.RandomElement() : fallbackPresenter;
         featherTrophy.adornedBy = presenter != null ? new RememberedPawn(presenter) : null;
         featherTrophy.ceremonyQuality = Rand.RangeInclusive(0, MaxCeremonyStage);

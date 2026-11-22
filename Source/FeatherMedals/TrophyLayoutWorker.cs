@@ -16,6 +16,9 @@ public abstract class TrophyLayoutWorker
 
     public abstract float Scale { get; }
 
+    // children are smaller: the whole layout shrinks with them, trophy size and positions; 1 for adults
+    public virtual float SizeFactor(PawnDrawParms parms) => 1f;
+
     // facings this kind is drawn in
     public virtual bool DrawsFacing(Rot4 facing) => true;
 
@@ -40,8 +43,12 @@ public class TrophyLayoutWorker_Feathers : TrophyLayoutWorker
 
     public override float Scale => TribalTrophiesMod.Settings.TrophyScaleFeather;
 
+    // the fan is made for the adult head
+    public override float SizeFactor(PawnDrawParms parms) =>
+        HumanlikeMeshPoolUtility.HumanlikeHeadWidthForPawn(parms.pawn) / MeshPool.HumanlikeHeadAverageWidth;
+
     public override Vector3 OffsetFor(PawnRenderNode node, PawnDrawParms parms, int index, int count) =>
-        TrophyLayout.OffsetFor(index, count, parms.facing);
+        TrophyLayout.OffsetFor(index, count, parms.facing) * SizeFactor(parms);
 
     public override float TiltFor(PawnRenderNode node, PawnDrawParms parms, int index, int count) =>
         TrophyLayout.TiltFor(index, count, parms.facing);
@@ -57,6 +64,10 @@ public class TrophyLayoutWorker_Embroideries : TrophyLayoutWorker
     public override float Scale => TribalTrophiesMod.Settings.TrophyScaleEmbroidery;
 
     private SashLayoutExtension Sash => field ??= def.GetModExtension<SashLayoutExtension>();
+
+    // the curves are made for the adult body
+    public override float SizeFactor(PawnDrawParms parms) =>
+        HumanlikeMeshPoolUtility.HumanlikeBodyWidthForPawn(parms.pawn) / SashLayoutExtension.AdultBodyWidth;
 
     // trophies past the belt end are not drawn
     public override bool Fits(PawnRenderNode node, PawnDrawParms parms, int index, int count) =>
@@ -85,6 +96,7 @@ public class TrophyLayoutWorker_Embroideries : TrophyLayoutWorker
 
     // from the shoulder end: half a trophy, then trophy size plus spacing for each next one;
     // the offset setting moves them off the sash line, positive toward its upper edge
+    // laid out at adult size along the adult curve, then shrunk as a whole for children, so as many fit
     private bool TryPlace(PawnRenderNode node, PawnDrawParms parms, int index, out Vector3 point, out Vector3 direction)
     {
         point = Vector3.zero;
@@ -99,14 +111,12 @@ public class TrophyLayoutWorker_Embroideries : TrophyLayoutWorker
         var step = size * (1f + TribalTrophiesMod.Settings.EmbroiderySpacing);
         var distance = Sash.startOffset + size / 2f + index * step;
 
-        // children have a smaller body mesh, curves are for adults
-        var bodyFactor = HumanlikeMeshPoolUtility.HumanlikeBodyWidthForPawn(parms.pawn) / SashLayoutExtension.AdultBodyWidth;
         // facings without curve points (north, east) get no embroideries
-        if (!curve.TryGetPoint(parms.facing, distance / bodyFactor, out point, out direction))
+        if (!curve.TryGetPoint(parms.facing, distance, out point, out direction))
             return false;
 
         var normal = new Vector3(direction.z, 0f, -direction.x);
-        point = (point + normal * TribalTrophiesMod.Settings.EmbroiderySashOffset) * bodyFactor;
+        point = (point + normal * TribalTrophiesMod.Settings.EmbroiderySashOffset) * SizeFactor(parms);
         return true;
     }
 }
