@@ -11,6 +11,8 @@
 	<TribalTrophies_Trophy_Common_OwnedByOther>This trophy belongs to {PAWN}, {IMPOSTOR_labelShort} cannot wear it</TribalTrophies_Trophy_Common_OwnedByOther>
 	<!-- item quality line: trophy tab, adorned dialog -->
 	<TribalTrophies_Trophy_Common_Craftsmanship>Craftsmanship: {QUALITY}</TribalTrophies_Trophy_Common_Craftsmanship>
+	<!-- not yet adorned trophy details, with Biotech, when not only adults: "Child, Adult" -->
+	<TribalTrophies_Trophy_Common_AdornableStages>Can be adorned to: {STAGES}</TribalTrophies_Trophy_Common_AdornableStages>
 	<!-- trophy belt gizmo label, float menu option -->
 	<TribalTrophies_Trophy_Common_Disassemble_Label>Disassemble {ITEM}</TribalTrophies_Trophy_Common_Disassemble_Label>
 

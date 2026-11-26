@@ -24,6 +24,19 @@ public class AwardedTrophyDetailDrawer : ITrophyRecordRow
         this._tale = tale;
     }
 
+    private string GetAdornableStagesLine()
+    {
+        if (!ModsConfig.BiotechActive || _trophy.IsAdorned)
+            return null;
+
+        var stages = _trophy.def.apparel?.developmentalStageFilter ?? DevelopmentalStage.Adult;
+        if (stages == DevelopmentalStage.Adult)
+            return null;
+
+        return "TribalTrophies_Trophy_Common_AdornableStages".Translate(
+            stages.ToCommaList(true).Colorize(TrophyUIStyle.BiotechColor).Named("STAGES")).Resolve();
+    }
+
     public float Height(float width) => Layout(new Rect(0f, 0f, width, 0f), false);
 
     public void Draw(Rect rect) => Layout(rect, true);
@@ -101,6 +114,11 @@ public class AwardedTrophyDetailDrawer : ITrophyRecordRow
         var craftsmanship = _trophy.GetCraftsmanshipLabel();
         if (craftsmanship != null)
             UIHelper.LayoutLine(craftsmanship, GameFont.Tiny, TrophyUIStyle.MutedColor, TextAnchor.MiddleCenter, rect, ref curY, draw,
+                gapAfter: TrophyUIStyle.DetailLineGap);
+
+        var stagesLine = GetAdornableStagesLine();
+        if (stagesLine != null)
+            UIHelper.LayoutLine(stagesLine, GameFont.Tiny, TrophyUIStyle.MutedColor, TextAnchor.MiddleCenter, rect, ref curY, draw,
                 gapAfter: TrophyUIStyle.DetailLineGap);
 
         Text.Font = GameFont.Small;

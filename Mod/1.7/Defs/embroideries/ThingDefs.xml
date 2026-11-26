@@ -527,4 +527,63 @@
 		<uiOrder>20</uiOrder>
 	</ThingDef>
 	
+	<ThingDef ParentName="TribalTrophies_Embroidery_BaseSimple">
+		<defName>TribalTrophies_Trophy_Embroidery_BadgeOfTheWhiteHeron</defName>
+		<label>embroidery: badge of the white heron</label>
+		<description>Embroidery depicting badge of the white heron, awarded to a renowned scholar.</description>
+		<graphicData>
+			<texPath>Things/Embroideries/BadgeOfTheWhiteHeron</texPath>
+		</graphicData>
+		<equippedStatOffsets>
+			<HackingSpeed>0.05</HackingSpeed>
+			<HackingStealth>0.10</HackingStealth>
+			<ReadingSpeed>0.15</ReadingSpeed>
+			<ResearchSpeed>0.10</ResearchSpeed>
+			<FieldResearchSpeedMultiplier MayRequire="PeteTimesSix.ResearchReinvented">0.1</FieldResearchSpeedMultiplier>
+		</equippedStatOffsets>
+		<modExtensions>
+			<li Class="TribalTrophies.TrophyExtension">
+				<kind>TribalTrophies_TrophyKind_Embroidery</kind>
+				<removesTraits>
+					<li>
+						<trait>Industriousness</trait>
+						<degree>-2</degree>
+						<chance>0.02</chance>
+					</li>
+					<li>
+						<trait>TooSmart</trait>
+						<chance>0.05</chance>
+					</li>
+				</removesTraits>
+				<addsTraits>
+					<li MayRequire="Ludeon.RimWorld.Biotech">
+						<trait>Recluse</trait>
+						<chance>0.02</chance>
+					</li>
+					<li>
+						<trait>TooSmart</trait>
+						<chance>0.05</chance>
+					</li>
+					<li>
+						<trait>GreatMemory</trait>
+						<chance>0.10</chance>
+					</li>
+				</addsTraits>
+			</li>
+		</modExtensions>
+		<uiOrder>20</uiOrder>
+	</ThingDef>
+	
+	<!--
+	TODO:
+
+	BadgeOfTheGeneral.png
+	BadgeOfTheCapableNoble.png
+	BadgeOfTheEmissary.png
+	BadgeOfTheUnprovenNoble.png
+	BadgeOfTheWisestNoble.png
+	OrderOfTheForest.png
+	
+	-->
+	
 </Defs>
