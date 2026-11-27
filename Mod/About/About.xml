@@ -69,6 +69,8 @@
     <li>forti.workplaceaccidents</li> <!-- Workplace accidents -->
     <li>Rocam.CozyUnderRoof</li> <!-- Weather is cozy -->
     <li>krwf.rimkata</li> <!-- RimKata -->
+    
+    <li>BiomesTeam.BiomesPollutedLands</li> <!-- Biomes! Polluted Lands -->
 
   </loadAfter>
 </ModMetaData>

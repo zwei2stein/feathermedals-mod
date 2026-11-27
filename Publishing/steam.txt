@@ -128,6 +128,7 @@ These mods have genes that make pawn immune to scalping:
 [list]
     [*]Det's Xenotypes - Keshig
     [*]Rim-Shek - Biotech
+    [*]Biomes! Polluted Lands
 [/list]
 
 [h3]Buildings[/h3]

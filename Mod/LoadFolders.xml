@@ -55,6 +55,7 @@
         <!-- genes -->
 
         <li IfModActive="VexedTrees980.RimShekBiotech">1.7/Compatibility/VexedTrees980.RimShekBiotech</li>
+        <li IfModActive="BiomesTeam.BiomesPollutedLands">1.7/Compatibility/BiomesTeam.BiomesPollutedLands</li>
         
     </v1.7>
 </loadFolders>
