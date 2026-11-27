@@ -52,33 +52,9 @@ public class RitualOutcomeEffectWorkerAdornTrophy : RitualOutcomeEffectWorker
             || adorned.apparel == null || adorned.story == null)
             return;
 
-        if (!AwardedTrophyUtility.CanWearTrophy(adorned, featherTrophy))
-        {
-            Messages.Message(
-                "TribalTrophies_AdorningCeremony_Message_CannotWear".Translate(adorned.Named("PAWN"), featherTrophy.TrophyLabel.Named("TROPHY")),
-                adorned,
-                MessageTypeDefOf.NegativeEvent);
+        if (!TryGiveTrophy(adorned, presenter, featherTrophy, out var givenText))
             return;
-        }
 
-        if (presenter.carryTracker?.CarriedThing == featherTrophy)
-            presenter.carryTracker.innerContainer.Remove(featherTrophy);
-
-        adorned.apparel.Wear(featherTrophy, false, TribalTrophiesMod.Settings.LockTrophyUponAdorning);
-
-        // Wear failed, drop trophy
-        if (!adorned.apparel.Wearing(featherTrophy))
-        {
-            if (!featherTrophy.Spawned && featherTrophy.holdingOwner == null)
-                GenPlace.TryPlaceThing(featherTrophy, adorned.PositionHeld, adorned.MapHeld, ThingPlaceMode.Near);
-            Messages.Message(
-                "TribalTrophies_AdorningCeremony_Message_CannotWear".Translate(adorned.Named("PAWN"), featherTrophy.TrophyLabel.Named("TROPHY")),
-                adorned,
-                MessageTypeDefOf.NegativeEvent);
-            return;
-        }
-        
-        featherTrophy.SetAdornedPawn(adorned);
         featherTrophy.adornedBy = new RememberedPawn(presenter);
         featherTrophy.adorned = EventTime.Now(jobRitual.Map);
 
@@ -125,6 +101,11 @@ public class RitualOutcomeEffectWorkerAdornTrophy : RitualOutcomeEffectWorker
             adorned.Named("PAWN"),
             featherTrophy.TrophyLabel.Named("TROPHY"),
             presenter.Named("PRESENTER"));
+        if (!givenText.NullOrEmpty())
+        {
+            letterText += "\n\n";
+            letterText += givenText;
+        }
         letterText += "\n\n";
         letterText += "TribalTrophies_AdorningCeremony_Letter_Attendance"
             .Translate(adorned.Named("PAWN"), qualityLabel.Named("QUALITY"), attendees.Named("ATTENDEES"), kind.communityLabel.Named("COMMUNITY"));
@@ -159,5 +140,37 @@ public class RitualOutcomeEffectWorkerAdornTrophy : RitualOutcomeEffectWorker
         TaleRecorder.RecordTale(kind.adornedTale, presenter, adorned);
 
         Find.WindowStack.Add(new Dialog_TrophyAdorned(featherTrophy));
+    }
+
+    protected virtual bool TryGiveTrophy(Pawn adorned, Pawn presenter, AwardedTrophy featherTrophy, out string givenText)
+    {
+        givenText = null;
+        if (!AwardedTrophyUtility.CanWearTrophy(adorned, featherTrophy))
+        {
+            Messages.Message(
+                "TribalTrophies_AdorningCeremony_Message_CannotWear".Translate(adorned.Named("PAWN"), featherTrophy.TrophyLabel.Named("TROPHY")),
+                adorned,
+                MessageTypeDefOf.NegativeEvent);
+            return false;
+        }
+
+        if (presenter.carryTracker?.CarriedThing == featherTrophy)
+            presenter.carryTracker.innerContainer.Remove(featherTrophy);
+
+        adorned.apparel.Wear(featherTrophy, false, TribalTrophiesMod.Settings.LockTrophyUponAdorning);
+        
+        if (!adorned.apparel.Wearing(featherTrophy))
+        {
+            if (!featherTrophy.Spawned && featherTrophy.holdingOwner == null)
+                GenPlace.TryPlaceThing(featherTrophy, adorned.PositionHeld, adorned.MapHeld, ThingPlaceMode.Near);
+            Messages.Message(
+                "TribalTrophies_AdorningCeremony_Message_CannotWear".Translate(adorned.Named("PAWN"), featherTrophy.TrophyLabel.Named("TROPHY")),
+                adorned,
+                MessageTypeDefOf.NegativeEvent);
+            return false;
+        }
+
+        featherTrophy.SetAdornedPawn(adorned);
+        return true;
     }
 }

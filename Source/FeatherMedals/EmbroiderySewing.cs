@@ -21,6 +21,13 @@ public class TrophyClothingSewing
     public EffecterDef effecter;
     public SoundDef sound;
 
+    // adorning ceremony that sews the trophy onto the honoree's clothing; none = only the worn ceremony
+    public PreceptDef ceremonyPrecept;
+
+    // clothing picked last: tainted, below this share of hit points, or this quality or worse
+    public float poorHitPoints = 0.5f;
+    public QualityCategory poorQuality = QualityCategory.Poor;
+
     public IEnumerable<string> ConfigErrors()
     {
         if (workType == null)
@@ -33,6 +40,10 @@ public class TrophyClothingSewing
             yield return $"{nameof(unstitchTicks)} {unstitchTicks} must be positive";
         if (skillXp < 0f)
             yield return $"{nameof(skillXp)} {skillXp} is negative";
+        if (ceremonyPrecept != null && ceremonyPrecept.ritualPatternBase == null)
+            yield return $"{nameof(ceremonyPrecept)} {ceremonyPrecept.defName} has no ritualPatternBase";
+        if (poorHitPoints < 0f || poorHitPoints > 1f)
+            yield return $"{nameof(poorHitPoints)} {poorHitPoints} must be between 0 and 1";
     }
 }
 
@@ -178,15 +189,17 @@ public class CompSewnEmbroideries : ThingComp, IThingHolder
         ThingOwnerUtility.AppendThingHoldersFromThings(outChildren, GetDirectlyHeldThings());
     }
 
-    public bool CanSew(AwardedTrophy embroidery, EmbroiderySlot slot)
+    public bool CanSew(AwardedTrophy embroidery, EmbroiderySlot slot) =>
+        embroidery is { IsAdorned: true } && CanSewFor(embroidery, slot, embroidery.AdornedPawn.Pawn);
+
+    public bool CanSewFor(AwardedTrophy embroidery, EmbroiderySlot slot, Pawn owner)
     {
         if (embroidery == null || !HasSlot(slot) || EmbroideryIn(slot) != null)
             return false;
-        if (!embroidery.IsAdorned || embroidery.Kind?.clothingSewing == null)
+        if (embroidery.Kind?.clothingSewing == null)
             return false;
 
         // biocoded to a living honoree only; adult, nothing is sewn onto clothing for children
-        var owner = embroidery.AdornedPawn.Pawn;
         if (owner == null || owner.Dead || owner.Discarded || !owner.DevelopmentalStage.Adult())
             return false;
 
@@ -225,6 +238,14 @@ public class CompSewnEmbroideries : ThingComp, IThingHolder
             biocode.CodeFor(embroidery.AdornedPawn.Pawn);
             biocodedBySewing = true;
         }
+
+        RefreshWearerGraphics();
+    }
+
+    private void RefreshWearerGraphics()
+    {
+        if (parent is Apparel { Wearer: { } wearer })
+            wearer.Drawer.renderer.SetAllGraphicsDirty();
     }
 
     // taken out of the clothing, not placed anywhere; null = slot was empty
@@ -246,6 +267,7 @@ public class CompSewnEmbroideries : ThingComp, IThingHolder
             biocodedBySewing = false;
         }
 
+        RefreshWearerGraphics();
         return embroidery;
     }
 
@@ -302,7 +324,7 @@ public class CompSewnEmbroideries : ThingComp, IThingHolder
         if (!clothing.Spawned || pawn?.workSettings == null || !pawn.RaceProps.Humanlike)
             yield break;
 
-        foreach (var slot in (List<EmbroiderySlot>)[EmbroiderySlot.Front, EmbroiderySlot.Back])
+        foreach (var slot in SewnEmbroideryUtility.SewSlots)
     {
             var candidates = new List<AwardedTrophy>();
             foreach (var trophy in SewnEmbroideryUtility.CandidatesOnMap(clothing.Map))

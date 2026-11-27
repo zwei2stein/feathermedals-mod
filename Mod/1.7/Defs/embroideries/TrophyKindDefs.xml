@@ -51,6 +51,11 @@
 			<apparelScoreOffset>1</apparelScoreOffset>
 			<effecter>Tailor</effecter>
 			<sound>Recipe_Tailor</sound>
+			<!-- adorning ceremony that sews the trophy onto the honoree's clothing, chosen from the adorning gizmo -->
+			<ceremonyPrecept>TribalTrophies_AdorningCeremonySewingPrecept</ceremonyPrecept>
+			<!-- ceremony and NPCs pick this clothing last: tainted, below this share of hit points, or this quality or worse -->
+			<poorHitPoints>0.5</poorHitPoints>
+			<poorQuality>Poor</poorQuality>
 		</clothingSewing>
 
 		<!-- follows sash diagonally over body, starting at shoulder, tuned in mod settings -->

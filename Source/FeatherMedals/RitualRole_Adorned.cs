@@ -18,12 +18,16 @@ public class RitualRole_Adorned : RitualRoleColonist
             return false;
         }
 
-        if (selectedTarget.Thing is AwardedTrophy trophy && !AwardedTrophyUtility.CanWearTrophy(pawn, trophy))
+        if (selectedTarget.Thing is AwardedTrophy trophy && !CanReceive(pawn, trophy))
         {
-            if (!skipReason) reason = "TribalTrophies_AdorningCeremony_RitualDialog_RoleCannotBeAdorned".Translate(pawn.Named("PAWN"));
+            if (!skipReason) reason = CannotReceiveKey.Translate(pawn.Named("PAWN"));
             return false;
         }
 
         return true;
     }
+
+    protected virtual bool CanReceive(Pawn pawn, AwardedTrophy trophy) => AwardedTrophyUtility.CanWearTrophy(pawn, trophy);
+
+    protected virtual string CannotReceiveKey => "TribalTrophies_AdorningCeremony_RitualDialog_RoleCannotBeAdorned";
 }

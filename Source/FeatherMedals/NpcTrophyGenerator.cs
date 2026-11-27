@@ -367,35 +367,16 @@ public static class NpcTrophyGenerator
         if (!TribalTrophiesMod.Settings.GenerateNpcSewnEmbroideries || trophy.Kind?.clothingSewing == null)
             return false;
 
-        var worn = pawn.apparel.WornApparel;
-        foreach (var apparel in worn)
-        {
-            var comp = apparel.GetComp<CompSewnEmbroideries>();
-            if (comp == null)
-                continue;
+        var target = SewnEmbroideryUtility.PickSlot(pawn, trophy, pawn, out _);
+        if (target == null)
+            return false;
 
-            var freeSlots = SewnEmbroideryUtility.SewSlots
-                .Where(slot =>
-                    comp.HasSlot(slot)
-                    && comp.EmbroideryIn(slot) == null)
-                .ToList();
-            
-            if (freeSlots.Count == 0)
-                continue;
+        if (!trophy.IsAdorned)
+            trophy.SetAdornedPawn(pawn);
 
-            if (!trophy.IsAdorned)
-                trophy.SetAdornedPawn(pawn);
-
-            freeSlots.RemoveAll(slot => !comp.CanSew(trophy, slot));
-            if (freeSlots.Count == 0)
-                continue;
-
-            var chosen = freeSlots.RandomElement();
-            comp.Sew(trophy, chosen);
-            if (comp.EmbroideryIn(chosen) == trophy)
-                return true;
-        }
-        return false;
+        var (comp, slot) = target.Value;
+        comp.Sew(trophy, slot);
+        return comp.EmbroideryIn(slot) == trophy;
     }
 
     private static AwardedTrophy CreateFeatherTrophy(Pawn pawn, ThingDef def, List<Pawn> pool, Pawn fallbackPresenter, bool leader)

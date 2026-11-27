@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -9,9 +10,64 @@ namespace TribalTrophies;
 public static class SewnEmbroideryUtility
 {
     
-    public static readonly EmbroiderySlot[] SewSlots = { EmbroiderySlot.Front, EmbroiderySlot.Back };
+    public static readonly EmbroiderySlot[] SewSlots = [EmbroiderySlot.Front, EmbroiderySlot.Back];
     
     public static readonly HashSet<ThingDef> SewableApparelDefs = new();
+    
+    public static (CompSewnEmbroideries comp, EmbroiderySlot slot)? PickSlot(Pawn wearer, AwardedTrophy embroidery, Pawn owner,
+        out bool poorOnly)
+    {
+        poorOnly = false;
+        var sewing = embroidery?.Kind?.clothingSewing;
+        var worn = wearer?.apparel?.WornApparel;
+        if (sewing == null || worn == null)
+            return null;
+
+        CompSewnEmbroideries poorPick = null;
+        for (var i = worn.Count - 1; i >= 0; i--)
+        {
+            var comp = worn[i].GetComp<CompSewnEmbroideries>();
+            if (comp == null || !SewSlots.Any(slot => comp.CanSewFor(embroidery, slot, owner)))
+                continue;
+
+            if (!IsPoorClothing(worn[i], sewing))
+                return (comp, RandomFreeSlot(comp, embroidery, owner));
+            poorPick ??= comp;
+        }
+
+        if (poorPick == null)
+            return null;
+        poorOnly = true;
+        return (poorPick, RandomFreeSlot(poorPick, embroidery, owner));
+    }
+
+    public static bool AnySlotFor(Pawn wearer, AwardedTrophy embroidery, Pawn owner)
+    {
+        var worn = wearer?.apparel?.WornApparel;
+        if (worn == null || embroidery?.Kind?.clothingSewing == null)
+            return false;
+
+        foreach (var apparel in worn)
+        {
+            var comp = apparel.GetComp<CompSewnEmbroideries>();
+            if (comp == null)
+                continue;
+            foreach (var slot in SewSlots)
+            {
+                if (comp.CanSewFor(embroidery, slot, owner))
+                    return true;
+            }
+        }
+        return false;
+    }
+
+    private static EmbroiderySlot RandomFreeSlot(CompSewnEmbroideries comp, AwardedTrophy embroidery, Pawn owner) =>
+        SewSlots.Where(slot => comp.CanSewFor(embroidery, slot, owner)).RandomElement();
+
+    public static bool IsPoorClothing(Apparel apparel, TrophyClothingSewing sewing) =>
+        apparel.WornByCorpse
+        || apparel.def.useHitPoints && apparel.HitPoints < apparel.MaxHitPoints * sewing.poorHitPoints
+        || apparel.TryGetQuality(out var quality) && quality <= sewing.poorQuality;
 
     public static string SlotLabel(EmbroiderySlot slot) => slot == EmbroiderySlot.Front
         ? "TribalTrophies_Embroidery_Sewing_Slot_Front".Translate()
@@ -154,7 +210,7 @@ public static class SewnEmbroideryUtility
     public static List<FloatMenuOption> InstantSewOptions(CompSewnEmbroideries comp)
     {
         var options = new List<FloatMenuOption>();
-        foreach (var slot in (List<EmbroiderySlot>)[EmbroiderySlot.Front, EmbroiderySlot.Back])
+        foreach (var slot in SewSlots)
         {
             foreach (var trophy in CandidatesOnMap(comp.parent.Map))
             {

@@ -102,7 +102,7 @@ namespace TribalTrophies
                 defaultLabel = "TribalTrophies_AdorningCeremony_Common_CeremonyLabel".Translate(),
                 defaultDesc = "TribalTrophies_AdorningCeremony_Gizmo_CeremonyDesc".Translate(Kind.HonoreeIndefinite.Named("HONOREE")),
                 icon = this.def.uiIcon, 
-                action = StartTrophyAdorningRitual
+                action = ChooseAdorningCeremony
             };
             
             // first failing reason wins
@@ -146,13 +146,16 @@ namespace TribalTrophies
             return false;
         }
 
-        private bool ColonyHasPresenter(out Pawn result)
+        private bool ColonyHasPresenter(out Pawn result) => ColonyHasPresenter(false, out result);
+
+        private bool ColonyHasPresenter(bool tailor, out Pawn result)
         {
             result = null;
             if (this.Map == null) return false;
             foreach (var p in this.Map.mapPawns.FreeColonistsSpawned)
             {
-                if (Kind.IsPresenter(p) && !HonoringWarriorsUtility.ForbidsCeremony(p))
+                if (Kind.IsPresenter(p) && !HonoringWarriorsUtility.ForbidsCeremony(p)
+                    && (!tailor || !p.WorkTypeIsDisabled(Kind.clothingSewing.workType)))
                 {
                     result = p;
                     return true; 
@@ -170,10 +173,32 @@ namespace TribalTrophies
             }
         }
 
-        private void StartTrophyAdorningRitual()
+        private void ChooseAdorningCeremony()
         {
-            if (!ColonyHasPresenter(out Pawn presenter)) return;
-            var pattern = Kind.ceremonyPrecept.ritualPatternBase;
+            var sewingPrecept = Kind.clothingSewing?.ceremonyPrecept;
+            if (sewingPrecept == null)
+            {
+                StartTrophyAdorningRitual(Kind.ceremonyPrecept, false);
+                return;
+            }
+
+            var sewLabel = "TribalTrophies_AdorningCeremony_Gizmo_OptionSew".Translate();
+            var sewOption = ColonyHasPresenter(true, out _)
+                ? new FloatMenuOption(sewLabel, () => StartTrophyAdorningRitual(sewingPrecept, true))
+                : new FloatMenuOption(sewLabel + ": " + "TribalTrophies_AdorningCeremony_Gizmo_DisabledRequiresTailor".Translate(
+                    Kind.PresenterRolesLabel.Named("SPEAKERS"), Kind.clothingSewing.workType.gerundLabel.Named("WORK")), null);
+
+            Find.WindowStack.Add(new FloatMenu(new List<FloatMenuOption>
+            {
+                new("TribalTrophies_AdorningCeremony_Gizmo_OptionWear".Translate(), () => StartTrophyAdorningRitual(Kind.ceremonyPrecept, false)),
+                sewOption
+            }));
+        }
+
+        private void StartTrophyAdorningRitual(PreceptDef precept, bool sewing)
+        {
+            if (!ColonyHasPresenter(sewing, out Pawn presenter)) return;
+            var pattern = precept.ritualPatternBase;
 
             var safeMap = this.Map ?? this.MapHeld;
             if (safeMap == null) return;
@@ -181,8 +206,10 @@ namespace TribalTrophies
             var ritualTarget = new TargetInfo(this);
 
             // A real precept: it lives, and is saved, in the ideo, so the running ritual can find it again after a reload
-            var ritual = GetCeremonyPrecept(presenter.Ideo, Kind.ceremonyPrecept);
-            var ceremonyName = "TribalTrophies_AdorningCeremony_Common_CeremonyLabel".Translate();
+            var ritual = GetCeremonyPrecept(presenter.Ideo, precept);
+            var ceremonyName = sewing
+                ? "TribalTrophies_AdorningCeremony_Common_CeremonySewingLabel".Translate()
+                : "TribalTrophies_AdorningCeremony_Common_CeremonyLabel".Translate();
             
             Dialog_BeginRitual.PawnFilter filter = (pawn, voluntary, allowOtherIdeos) => pawn.GetLord() == null;
                 
@@ -205,6 +232,17 @@ namespace TribalTrophies
 
                 // vanilla start: pulls pawns out of voluntary lords, ends jobs, makes the lord, PreparePawns, ResetCompDatas
                 ritual.behavior.TryExecuteOn(ritualTarget, null, ritual, null, assignments, true);
+
+                // still sewn when only poor clothing takes it, but the player should know
+                if (sewing && assignments.FirstAssignedPawn(RitualRole_Adorned.ROLE_ID) is { } honoree
+                    && SewnEmbroideryUtility.PickSlot(honoree, this, honoree, out var poorOnly) != null && poorOnly)
+                {
+                    Messages.Message(
+                        "TribalTrophies_AdorningCeremony_Message_PoorClothingOnly".Translate(honoree.Named("PAWN"), TrophyLabel.Named("TROPHY")),
+                        honoree,
+                        MessageTypeDefOf.CautionInput,
+                        false);
+                }
                 return true;
             };
 

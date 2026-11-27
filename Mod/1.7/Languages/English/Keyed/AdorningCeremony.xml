@@ -6,11 +6,16 @@
 	<TribalTrophies_AdorningCeremony_Message_Started>{PRESENTER_labelShort} has begun the adorning ceremony for {PAWN_labelShort}.</TribalTrophies_AdorningCeremony_Message_Started>
 	<TribalTrophies_AdorningCeremony_Message_TrophyLost>The trophy was lost before {PAWN_labelShort} could be adorned.</TribalTrophies_AdorningCeremony_Message_TrophyLost>
 	<TribalTrophies_AdorningCeremony_Message_CannotWear>{PAWN_labelShort} could not be adorned with {TROPHY}.</TribalTrophies_AdorningCeremony_Message_CannotWear>
+	<!-- sewing ceremony: when it starts, and at its end -->
+	<TribalTrophies_AdorningCeremony_Message_PoorClothingOnly>Warning: {PAWN_labelShort} only wears tainted, worn out or poorly made clothing that {TROPHY} can be sewn onto.</TribalTrophies_AdorningCeremony_Message_PoorClothingOnly>
+	<TribalTrophies_AdorningCeremony_Message_CannotSew>{PAWN_labelShort} no longer wears clothing that {TROPHY} can be sewn onto. The adorning ceremony failed.</TribalTrophies_AdorningCeremony_Message_CannotSew>
 
 	<!-- ===== Letters ===== -->
 
 	<TribalTrophies_AdorningCeremony_Letter_Label>Adorned: {TROPHY}</TribalTrophies_AdorningCeremony_Letter_Label>
 	<TribalTrophies_AdorningCeremony_Letter_Adorned>{PAWN_labelShort} has been ceremonially adorned with {TROPHY} by {PRESENTER_labelShort}.</TribalTrophies_AdorningCeremony_Letter_Adorned>
+	<!-- sewing ceremony -->
+	<TribalTrophies_AdorningCeremony_Letter_SewnOnto>Sewn onto {APPAREL} ({SLOT}).</TribalTrophies_AdorningCeremony_Letter_SewnOnto>
 	<TribalTrophies_AdorningCeremony_Letter_Attendance>{ATTENDEES} of the {COMMUNITY} attended the {QUALITY} adorning ceremony, and the deeds of {PAWN_labelShort} have been recognized.</TribalTrophies_AdorningCeremony_Letter_Attendance>
 	<TribalTrophies_AdorningCeremony_Letter_Tale>Tale of Honor: "{0}"</TribalTrophies_AdorningCeremony_Letter_Tale>
 	
@@ -27,6 +32,11 @@
 	<TribalTrophies_AdorningCeremony_Gizmo_DisabledNotOnGround>The trophy must be put down before starting an adorning ceremony.</TribalTrophies_AdorningCeremony_Gizmo_DisabledNotOnGround>
 	<TribalTrophies_AdorningCeremony_Gizmo_DisabledRequiresPresenter>Requires a colonist holding one of these roles: {SPEAKERS}.</TribalTrophies_AdorningCeremony_Gizmo_DisabledRequiresPresenter>
 
+	<!-- trophies that can be sewn onto clothing: the gizmo opens a menu with both ceremonies -->
+	<TribalTrophies_AdorningCeremony_Gizmo_OptionWear>Adorn</TribalTrophies_AdorningCeremony_Gizmo_OptionWear>
+	<TribalTrophies_AdorningCeremony_Gizmo_OptionSew>Adorn (decorate clothing)</TribalTrophies_AdorningCeremony_Gizmo_OptionSew>
+	<TribalTrophies_AdorningCeremony_Gizmo_DisabledRequiresTailor>Requires a colonist holding one of these roles who is capable of {WORK}: {SPEAKERS}.</TribalTrophies_AdorningCeremony_Gizmo_DisabledRequiresTailor>
+
 	<TribalTrophies_AdorningCeremony_Gizmo_WriteTale>Write the Tale of Honor</TribalTrophies_AdorningCeremony_Gizmo_WriteTale>
 	<TribalTrophies_AdorningCeremony_Gizmo_EditTale>Edit the Tale of Honor</TribalTrophies_AdorningCeremony_Gizmo_EditTale>
 	<TribalTrophies_AdorningCeremony_Gizmo_TaleDesc>Write or edit the Tale of Honor about the deeds this trophy represents.</TribalTrophies_AdorningCeremony_Gizmo_TaleDesc>
@@ -38,6 +48,9 @@
 
 	<TribalTrophies_AdorningCeremony_RitualDialog_RoleMustBeSpeaker>Must hold one of these roles: {SPEAKERS}.</TribalTrophies_AdorningCeremony_RitualDialog_RoleMustBeSpeaker>
 	<TribalTrophies_AdorningCeremony_RitualDialog_RoleCannotBeAdorned>{PAWN_labelShort} cannot be adorned with this trophy.</TribalTrophies_AdorningCeremony_RitualDialog_RoleCannotBeAdorned>
+	<!-- sewing ceremony -->
+	<TribalTrophies_AdorningCeremony_RitualDialog_RoleNoClothingSlot>{PAWN_labelShort} wears no clothing this trophy can be sewn onto.</TribalTrophies_AdorningCeremony_RitualDialog_RoleNoClothingSlot>
+	<TribalTrophies_AdorningCeremony_RitualDialog_RoleMustTailor>{PAWN_labelShort} is incapable of {WORK}.</TribalTrophies_AdorningCeremony_RitualDialog_RoleMustTailor>
 	<TribalTrophies_AdorningCeremony_RitualDialog_RoleForbiddenByPrecept>{PAWN_nameDef}'s beliefs forbid taking part in adorning ceremonies.</TribalTrophies_AdorningCeremony_RitualDialog_RoleForbiddenByPrecept>
 
 	<TribalTrophies_AdorningCeremony_RitualDialog_TrophyUnavailable>Trophy details unavailable.</TribalTrophies_AdorningCeremony_RitualDialog_TrophyUnavailable>
@@ -78,6 +91,8 @@
 
 	<!-- gizmo label, begin ritual dialog title -->
 	<TribalTrophies_AdorningCeremony_Common_CeremonyLabel>Adorning Ceremony</TribalTrophies_AdorningCeremony_Common_CeremonyLabel>
+	<!-- begin ritual dialog title, sewing ceremony -->
+	<TribalTrophies_AdorningCeremony_Common_CeremonySewingLabel>Adorning Ceremony (decorate clothing)</TribalTrophies_AdorningCeremony_Common_CeremonySewingLabel>
 	<!-- gizmo disable reason, message when the ritual dialog is confirmed -->
 	<TribalTrophies_AdorningCeremony_Common_CeremonyInProgress>An adorning ceremony for this trophy is already in progress.</TribalTrophies_AdorningCeremony_Common_CeremonyInProgress>
 

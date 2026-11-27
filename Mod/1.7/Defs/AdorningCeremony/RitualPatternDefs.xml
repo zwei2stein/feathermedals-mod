@@ -1,10 +1,8 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
 	
-	<RitualOutcomeEffectDef>
-		<defName>TribalTrophies_AdorningCeremony_TrophyOutcome</defName>
-		<description>The warrior is adorned with a trophy.</description>
-		<workerClass>TribalTrophies.RitualOutcomeEffectWorkerAdornTrophy</workerClass>
+	<!-- shared by the worn and the sewing adorning ceremony -->
+	<RitualOutcomeEffectDef Name="TribalTrophies_AdorningCeremony_TrophyOutcomeBase" Abstract="True">
 		<comps>
 			<li Class="TribalTrophies.RitualOutcomeComp_TrophyPreview"/>
 			<li Class="TribalTrophies.RitualOutcomeComp_TrophyQuality"/>
@@ -14,6 +12,19 @@
 		</comps>
 	</RitualOutcomeEffectDef>
 
+	<RitualOutcomeEffectDef ParentName="TribalTrophies_AdorningCeremony_TrophyOutcomeBase">
+		<defName>TribalTrophies_AdorningCeremony_TrophyOutcome</defName>
+		<description>The warrior is adorned with a trophy.</description>
+		<workerClass>TribalTrophies.RitualOutcomeEffectWorkerAdornTrophy</workerClass>
+	</RitualOutcomeEffectDef>
+
+	<!-- the trophy is sewn onto the honoree's clothing instead of worn -->
+	<RitualOutcomeEffectDef ParentName="TribalTrophies_AdorningCeremony_TrophyOutcomeBase">
+		<defName>TribalTrophies_AdorningCeremony_SewingTrophyOutcome</defName>
+		<description>The warrior is adorned with a trophy sewn onto their clothing.</description>
+		<workerClass>TribalTrophies.RitualOutcomeEffectWorkerAdornTrophySewing</workerClass>
+	</RitualOutcomeEffectDef>
+
 	<PreceptDef>
 		<defName>TribalTrophies_AdorningCeremonyPrecept</defName>
 		<issue>Ritual</issue>
@@ -21,6 +32,17 @@
 		<description>A solemn ceremony to adorn a deserving warrior with a trophy.</description>
 		<preceptClass>Precept_Ritual</preceptClass>
 		<ritualPatternBase>TribalTrophies_AdorningCeremony_Pattern</ritualPatternBase>
+		<visible>false</visible>
+		<countsTowardsPreceptLimit>false</countsTowardsPreceptLimit>
+	</PreceptDef>
+
+	<PreceptDef>
+		<defName>TribalTrophies_AdorningCeremonySewingPrecept</defName>
+		<issue>Ritual</issue>
+		<label>adorning ceremony (decorate clothing)</label>
+		<description>A solemn ceremony to adorn a deserving warrior with a trophy sewn onto their clothing.</description>
+		<preceptClass>Precept_Ritual</preceptClass>
+		<ritualPatternBase>TribalTrophies_AdorningCeremonySewing_Pattern</ritualPatternBase>
 		<visible>false</visible>
 		<countsTowardsPreceptLimit>false</countsTowardsPreceptLimit>
 	</PreceptDef>
@@ -63,36 +85,23 @@
 		</thinkNode>
 	</DutyDef>
 
-	<RitualBehaviorDef>
-		<defName>TribalTrophies_AdorningCeremonyBehavior</defName>
+	<!-- shared by the worn and the sewing adorning ceremony; roles are in each -->
+	<RitualBehaviorDef Name="TribalTrophies_AdorningCeremonyBehaviorBase" Abstract="True">
 		<durationTicks>2500</durationTicks>
 		<spectatorsLabel>Spectators</spectatorsLabel>
 		<spectatorGerund>spectating</spectatorGerund>
-		<roles>
-			<li Class="TribalTrophies.RitualRole_Presenter">
-				<label>presenter</label>
-				<id>leader</id>
-				<required>True</required>
-				<maxCount>1</maxCount>
-				<countsAsParticipant>False</countsAsParticipant>
-				<allowChild>false</allowChild>
-				<mustBeAbleToReachTarget>True</mustBeAbleToReachTarget>
-			</li>
-			<li Class="TribalTrophies.RitualRole_Adorned">
-				<label>adorned</label>
-				<id>adorned</id>
-				<required>True</required>
-				<maxCount>1</maxCount>
-				<countsAsParticipant>False</countsAsParticipant>
-				<mustBeAbleToReachTarget>True</mustBeAbleToReachTarget>
-			</li>
-		</roles>
 		<stages>
 			<li>
 				<defaultDuty>Spectate</defaultDuty>
 				<allowedSpectateSidesOverride>Vertical</allowedSpectateSidesOverride>
 				<spectateDistanceOverride>1</spectateDistanceOverride>
 				<spectatorsRequired>false</spectatorsRequired>
+				<!-- sewing ceremony only: called off once the adorned no longer wears clothing that takes the trophy -->
+				<failTriggers>
+					<li Class="TribalTrophies.StageFailTrigger_NoClothingSlot">
+						<desc>the adorned no longer wears clothing the trophy can be sewn onto</desc>
+					</li>
+				</failTriggers>
 				<endTriggers>
 					<li Class="StageEndTrigger_RolesArrived">
 						<roleIds>
@@ -128,6 +137,12 @@
 				<allowedSpectateSidesOverride>Vertical</allowedSpectateSidesOverride>
 				<spectateDistanceOverride>1</spectateDistanceOverride>
 				<spectatorsRequired>false</spectatorsRequired>
+				<!-- sewing ceremony only: called off once the adorned no longer wears clothing that takes the trophy -->
+				<failTriggers>
+					<li Class="TribalTrophies.StageFailTrigger_NoClothingSlot">
+						<desc>the adorned no longer wears clothing the trophy can be sewn onto</desc>
+					</li>
+				</failTriggers>
 				<endTriggers>
 					<li Class="StageEndTrigger_DurationPercentage">
 						<percentage>1</percentage>
@@ -156,12 +171,67 @@
 		</stages>
 	</RitualBehaviorDef>
 
+	<RitualBehaviorDef ParentName="TribalTrophies_AdorningCeremonyBehaviorBase">
+		<defName>TribalTrophies_AdorningCeremonyBehavior</defName>
+		<roles>
+			<li Class="TribalTrophies.RitualRole_Presenter">
+				<label>presenter</label>
+				<id>leader</id>
+				<required>True</required>
+				<maxCount>1</maxCount>
+				<countsAsParticipant>False</countsAsParticipant>
+				<allowChild>false</allowChild>
+				<mustBeAbleToReachTarget>True</mustBeAbleToReachTarget>
+			</li>
+			<li Class="TribalTrophies.RitualRole_Adorned">
+				<label>adorned</label>
+				<id>adorned</id>
+				<required>True</required>
+				<maxCount>1</maxCount>
+				<countsAsParticipant>False</countsAsParticipant>
+				<mustBeAbleToReachTarget>True</mustBeAbleToReachTarget>
+			</li>
+		</roles>
+	</RitualBehaviorDef>
+
+	<!-- presenter also tailors, honoree wears clothing the trophy can be sewn onto -->
+	<RitualBehaviorDef ParentName="TribalTrophies_AdorningCeremonyBehaviorBase">
+		<defName>TribalTrophies_AdorningCeremonySewingBehavior</defName>
+		<roles>
+			<li Class="TribalTrophies.RitualRole_PresenterTailor">
+				<label>presenter</label>
+				<id>leader</id>
+				<required>True</required>
+				<maxCount>1</maxCount>
+				<countsAsParticipant>False</countsAsParticipant>
+				<allowChild>false</allowChild>
+				<mustBeAbleToReachTarget>True</mustBeAbleToReachTarget>
+			</li>
+			<li Class="TribalTrophies.RitualRole_AdornedSewing">
+				<label>adorned</label>
+				<id>adorned</id>
+				<required>True</required>
+				<maxCount>1</maxCount>
+				<countsAsParticipant>False</countsAsParticipant>
+				<mustBeAbleToReachTarget>True</mustBeAbleToReachTarget>
+			</li>
+		</roles>
+	</RitualBehaviorDef>
+
 	<RitualPatternDef>
 		<defName>TribalTrophies_AdorningCeremony_Pattern</defName>
 		<allowOtherInstances>false</allowOtherInstances>
 		<ritualBehavior>TribalTrophies_AdorningCeremonyBehavior</ritualBehavior>
 		<ritualOutcomeEffect>TribalTrophies_AdorningCeremony_TrophyOutcome</ritualOutcomeEffect>
 		<ritualExpectedDesc>A respected tribe member will adorn a deserving warrior with a trophy.</ritualExpectedDesc>
+	</RitualPatternDef>
+
+	<RitualPatternDef>
+		<defName>TribalTrophies_AdorningCeremonySewing_Pattern</defName>
+		<allowOtherInstances>false</allowOtherInstances>
+		<ritualBehavior>TribalTrophies_AdorningCeremonySewingBehavior</ritualBehavior>
+		<ritualOutcomeEffect>TribalTrophies_AdorningCeremony_SewingTrophyOutcome</ritualOutcomeEffect>
+		<ritualExpectedDesc>A respected tribe member will adorn a deserving warrior with a trophy sewn onto their clothing.</ritualExpectedDesc>
 	</RitualPatternDef>
 
 	<JobDef>
