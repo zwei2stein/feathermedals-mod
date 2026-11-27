@@ -299,9 +299,11 @@ public static class NpcTrophyGenerator
 
             // preferred feathers first (leaders get a second pass)
             var preferred = PreferredTrophies(pawn, kind).ToList();
-            // each worn copy settles one owed pick
+            // each worn or sewn-on copy settles one owed pick
             foreach (var worn in pawn.apparel.WornApparel)
                 preferred.Remove(worn.def);
+            foreach (var sewn in SewnEmbroideryUtility.SewnOnWorn(pawn))
+                preferred.Remove(sewn.def);
             preferred.Shuffle();
             foreach (var def in preferred)
             {
@@ -328,16 +330,23 @@ public static class NpcTrophyGenerator
 
             // each worn trophy type can have its own propgression trait
             var newest = new Dictionary<TrophyKindDef, AwardedTrophy>();
-            foreach (var featherTrophy in made)
+            foreach (var adornedTrophy in made)
             {
-                pawn.apparel.Wear(featherTrophy, false, true);
-                if (pawn.apparel.Wearing(featherTrophy))
+                if (TrySewOntoWornClothing(pawn, adornedTrophy))
                 {
-                    featherTrophy.SetAdornedPawn(pawn);
-                    newest[featherTrophy.Kind] = featherTrophy;
+                    newest[adornedTrophy.Kind] = adornedTrophy;
+                    continue;
                 }
-                else if (!featherTrophy.Destroyed)
-                    featherTrophy.Destroy();
+
+                pawn.apparel.Wear(adornedTrophy, false, true);
+                if (pawn.apparel.Wearing(adornedTrophy))
+                {
+                    if (!adornedTrophy.IsAdorned)
+                        adornedTrophy.SetAdornedPawn(pawn);
+                    newest[adornedTrophy.Kind] = adornedTrophy;
+                }
+                else if (!adornedTrophy.Destroyed)
+                    adornedTrophy.Destroy();
             }
 
             if (TribalTrophiesMod.Settings.TrophyDynamicTraits)
@@ -350,6 +359,43 @@ public static class NpcTrophyGenerator
         {
             AwardedTrophyUtility.ApplyingCeremonyAdorning = previous;
         }
+    }
+
+    
+    private static bool TrySewOntoWornClothing(Pawn pawn, AwardedTrophy trophy)
+    {
+        if (!TribalTrophiesMod.Settings.GenerateNpcSewnEmbroideries || trophy.Kind?.clothingSewing == null)
+            return false;
+
+        var worn = pawn.apparel.WornApparel;
+        foreach (var apparel in worn)
+        {
+            var comp = apparel.GetComp<CompSewnEmbroideries>();
+            if (comp == null)
+                continue;
+
+            var freeSlots = SewnEmbroideryUtility.SewSlots
+                .Where(slot =>
+                    comp.HasSlot(slot)
+                    && comp.EmbroideryIn(slot) == null)
+                .ToList();
+            
+            if (freeSlots.Count == 0)
+                continue;
+
+            if (!trophy.IsAdorned)
+                trophy.SetAdornedPawn(pawn);
+
+            freeSlots.RemoveAll(slot => !comp.CanSew(trophy, slot));
+            if (freeSlots.Count == 0)
+                continue;
+
+            var chosen = freeSlots.RandomElement();
+            comp.Sew(trophy, chosen);
+            if (comp.EmbroideryIn(chosen) == trophy)
+                return true;
+        }
+        return false;
     }
 
     private static AwardedTrophy CreateFeatherTrophy(Pawn pawn, ThingDef def, List<Pawn> pool, Pawn fallbackPresenter, bool leader)

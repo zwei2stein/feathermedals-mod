@@ -39,6 +39,9 @@
     <TribalTrophies_Settings_Trophies_Npc_Embroideries_NpcTrophyMaxTech_Label>Highest faction tech level: {LEVEL}</TribalTrophies_Settings_Trophies_Npc_Embroideries_NpcTrophyMaxTech_Label>
     <TribalTrophies_Settings_Trophies_Npc_Embroideries_NpcTrophyMaxTech_Tooltip>Highest tech level of factions whose pawns can spawn with embroidery trophies. Default: Industrial</TribalTrophies_Settings_Trophies_Npc_Embroideries_NpcTrophyMaxTech_Tooltip>
 
+    <TribalTrophies_Settings_Trophies_Npc_Embroideries_SewnOntoClothing_Label>Embroideries can spawn sewn onto clothing</TribalTrophies_Settings_Trophies_Npc_Embroideries_SewnOntoClothing_Label>
+    <TribalTrophies_Settings_Trophies_Npc_Embroideries_SewnOntoClothing_Tooltip>Embroidery trophies of pawns from other factions are sewn onto worn clothing. The clothing is biocoded to the pawn, as when sewn on by a player. Existing pawns are not changed. Default: ON</TribalTrophies_Settings_Trophies_Npc_Embroideries_SewnOntoClothing_Tooltip>
+
     <!-- Scalping tab -->
 
     <TribalTrophies_Settings_Scalping_Label>Scalping</TribalTrophies_Settings_Scalping_Label>

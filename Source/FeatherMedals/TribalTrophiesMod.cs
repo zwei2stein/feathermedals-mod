@@ -109,6 +109,13 @@ namespace TribalTrophies
             DrawNpcTrophySettings(listingStandard, "TribalTrophies_Settings_Trophies_Npc_Embroideries",
                 ref Settings.GenerateNpcEmbroideryTrophies, ref Settings.NpcEmbroideryTrophyMinTech, ref Settings.NpcEmbroideryTrophyMaxTech);
 
+            if (Settings.GenerateNpcEmbroideryTrophies)
+                listingStandard.CheckboxLabeled(
+                    "TribalTrophies_Settings_Trophies_Npc_Embroideries_SewnOntoClothing_Label".Translate(),
+                    ref Settings.GenerateNpcSewnEmbroideries,
+                    "TribalTrophies_Settings_Trophies_Npc_Embroideries_SewnOntoClothing_Tooltip".Translate()
+                );
+
             listingStandard.Outdent(gapWidth);
             listingStandard.ColumnWidth += gapWidth;
 
@@ -479,6 +486,7 @@ namespace TribalTrophies
         public bool GenerateNpcEmbroideryTrophies = true;
         public TechLevel NpcEmbroideryTrophyMinTech = TechLevel.Medieval;
         public TechLevel NpcEmbroideryTrophyMaxTech = TechLevel.Industrial;
+        public bool GenerateNpcSewnEmbroideries = true;
         public bool GenerateNpcScalped = true;
         public bool GenerateNpcScalpBelts = true;
         public bool GenerateNpcSkullBelts = true;
@@ -523,6 +531,7 @@ namespace TribalTrophies
             Scribe_Values.Look(ref GenerateNpcEmbroideryTrophies, "GenerateNpcEmbroideryTrophies", true);
             Scribe_Values.Look(ref NpcEmbroideryTrophyMinTech, "NpcEmbroideryTrophyMinTech", TechLevel.Medieval);
             Scribe_Values.Look(ref NpcEmbroideryTrophyMaxTech, "NpcEmbroideryTrophyMaxTech", TechLevel.Industrial);
+            Scribe_Values.Look(ref GenerateNpcSewnEmbroideries, "GenerateNpcSewnEmbroideries", true);
             Scribe_Values.Look(ref GenerateNpcScalped, "GenerateNpcScalped", true);
             Scribe_Values.Look(ref GenerateNpcScalpBelts, "GenerateNpcScalpBelts", true);
             Scribe_Values.Look(ref GenerateNpcSkullBelts, "GenerateNpcSkullBelts", true);

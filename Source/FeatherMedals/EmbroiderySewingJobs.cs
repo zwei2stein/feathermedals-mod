@@ -8,6 +8,9 @@ namespace TribalTrophies;
 
 public static class SewnEmbroideryUtility
 {
+    
+    public static readonly EmbroiderySlot[] SewSlots = { EmbroiderySlot.Front, EmbroiderySlot.Back };
+    
     public static readonly HashSet<ThingDef> SewableApparelDefs = new();
 
     public static string SlotLabel(EmbroiderySlot slot) => slot == EmbroiderySlot.Front
