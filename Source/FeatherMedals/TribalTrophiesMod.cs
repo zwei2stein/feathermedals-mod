@@ -86,6 +86,11 @@ namespace TribalTrophies
                 );
             }
             listingStandard.CheckboxLabeled(
+                "TribalTrophies_Settings_Trophies_Ceremony_ChooseSewingSlot_Label".Translate(),
+                ref Settings.ChooseSewingSlot,
+                "TribalTrophies_Settings_Trophies_Ceremony_ChooseSewingSlot_Tooltip".Translate()
+            );
+            listingStandard.CheckboxLabeled(
                  "TribalTrophies_Settings_Trophies_Ceremony_TrophyDynamicTraits_Label".Translate(),
                 ref Settings.TrophyDynamicTraits,
                 "TribalTrophies_Settings_Trophies_Ceremony_TrophyDynamicTraits_Tooltip".Translate()
@@ -470,6 +475,7 @@ namespace TribalTrophies
         public bool TrophyDynamicTraits = true;
         public bool PromptForTaleDuringCeremony = true;
         public bool AutoSuggestTale = false;
+        public bool ChooseSewingSlot = true;
         public float TrophyScaleFeather = 1.3f;
         public float TrophyScaleEmbroidery = 0.5f;
         public float FanOut = 0.35f;  // 0 = all upright, 1 = fully radial
@@ -520,6 +526,7 @@ namespace TribalTrophies
             Scribe_Values.Look(ref EmbroiderySashOffset, "EmbroiderySashOffset", 0f);
             Scribe_Values.Look(ref PromptForTaleDuringCeremony, "PromptForTaleDuringCeremony", true);
             Scribe_Values.Look(ref AutoSuggestTale, "AutoSuggestTale", false);
+            Scribe_Values.Look(ref ChooseSewingSlot, "ChooseSewingSlot", true);
             Scribe_Values.Look(ref TrophyDynamicTraits, "TrophyDynamicTraits", true);
             Scribe_Values.Look(ref TrophyScaleFeather, "TrophyScaleFeather", 1.3f);
             Scribe_Values.Look(ref TrophyScaleEmbroidery, "TrophyScaleEmbroidery", 0.5f);

@@ -41,6 +41,36 @@ public static class SewnEmbroideryUtility
         return (poorPick, RandomFreeSlot(poorPick, embroidery, owner));
     }
 
+    public readonly record struct SlotOption(CompSewnEmbroideries Comp, EmbroiderySlot Slot, bool Poor)
+    {
+        public Apparel Apparel => (Apparel)Comp.parent;
+    }
+
+    public static List<SlotOption> SlotOptions(Pawn wearer, AwardedTrophy embroidery, Pawn owner)
+    {
+        var options = new List<SlotOption>();
+        var sewing = embroidery?.Kind?.clothingSewing;
+        var worn = wearer?.apparel?.WornApparel;
+        if (sewing == null || worn == null)
+            return options;
+
+        foreach (var poor in new[] { false, true })
+        {
+            for (var i = worn.Count - 1; i >= 0; i--)
+            {
+                var comp = worn[i].GetComp<CompSewnEmbroideries>();
+                if (comp == null || IsPoorClothing(worn[i], sewing) != poor)
+                    continue;
+                foreach (var slot in SewSlots)
+                {
+                    if (comp.CanSewFor(embroidery, slot, owner))
+                        options.Add(new SlotOption(comp, slot, poor));
+                }
+            }
+        }
+        return options;
+    }
+
     public static bool AnySlotFor(Pawn wearer, AwardedTrophy embroidery, Pawn owner)
     {
         var worn = wearer?.apparel?.WornApparel;

@@ -16,6 +16,9 @@
     <TribalTrophies_Settings_Trophies_Ceremony_AutoSuggestTale_Label>Suggest a Tale of Honor</TribalTrophies_Settings_Trophies_Ceremony_AutoSuggestTale_Label>
     <TribalTrophies_Settings_Trophies_Ceremony_AutoSuggestTale_Tooltip>If enabled, a Tale of Honor will be suggested when the dialog opens and none has been written yet. Default: OFF</TribalTrophies_Settings_Trophies_Ceremony_AutoSuggestTale_Tooltip>
 
+    <TribalTrophies_Settings_Trophies_Ceremony_ChooseSewingSlot_Label>Choose where to sew the trophy</TribalTrophies_Settings_Trophies_Ceremony_ChooseSewingSlot_Label>
+    <TribalTrophies_Settings_Trophies_Ceremony_ChooseSewingSlot_Tooltip>If enabled, you can choose apparel and location of sewing at the end of an adorning ceremony. Dismissing dialog chooses presenter's choice. If disabled, the presenter always chooses. Default: ON</TribalTrophies_Settings_Trophies_Ceremony_ChooseSewingSlot_Tooltip>
+
     <TribalTrophies_Settings_Trophies_Ceremony_TrophyDynamicTraits_Label>Trophy ceremonies may grant traits</TribalTrophies_Settings_Trophies_Ceremony_TrophyDynamicTraits_Label>
     <TribalTrophies_Settings_Trophies_Ceremony_TrophyDynamicTraits_Tooltip>If enabled, being adorned with a trophy can add or remove traits, such as gaining the elder trait or losing the wimp trait. A ceremony changes at most one trait. Default: ON</TribalTrophies_Settings_Trophies_Ceremony_TrophyDynamicTraits_Tooltip>
 

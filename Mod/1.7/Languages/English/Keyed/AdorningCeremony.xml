@@ -15,6 +15,16 @@
 	<TribalTrophies_AdorningCeremony_Letter_Label>Adorned: {TROPHY}</TribalTrophies_AdorningCeremony_Letter_Label>
 	<TribalTrophies_AdorningCeremony_Letter_Adorned>{PAWN_labelShort} has been ceremonially adorned with {TROPHY} by {PRESENTER_labelShort}.</TribalTrophies_AdorningCeremony_Letter_Adorned>
 	<!-- sewing ceremony -->
+	<!-- sewing ceremony: choosing the clothing slot at the end -->
+	<TribalTrophies_AdorningCeremony_SlotDialog_Title>Sew {TROPHY} onto</TribalTrophies_AdorningCeremony_SlotDialog_Title>
+	<TribalTrophies_AdorningCeremony_SlotDialog_PresenterChoice>Default: {APPAREL} ({SLOT})</TribalTrophies_AdorningCeremony_SlotDialog_PresenterChoice>
+	<TribalTrophies_AdorningCeremony_SlotDialog_Option>{APPAREL} ({SLOT})</TribalTrophies_AdorningCeremony_SlotDialog_Option>
+	<TribalTrophies_AdorningCeremony_SlotDialog_HitPoints>{HP} durability</TribalTrophies_AdorningCeremony_SlotDialog_HitPoints>
+	<TribalTrophies_AdorningCeremony_SlotDialog_Tainted>tainted</TribalTrophies_AdorningCeremony_SlotDialog_Tainted>
+
+	<TribalTrophies_AdorningCeremony_SlotDialog_PoorTip>Tainted, worn out or poorly made clothing.</TribalTrophies_AdorningCeremony_SlotDialog_PoorTip>
+	<TribalTrophies_AdorningCeremony_SlotDialog_PresenterChoiceTip>Presenter's choice: clothing that trophy presenter would pick on their own.</TribalTrophies_AdorningCeremony_SlotDialog_PresenterChoiceTip>
+
 	<TribalTrophies_AdorningCeremony_Letter_SewnOnto>Sewn onto {APPAREL} ({SLOT}).</TribalTrophies_AdorningCeremony_Letter_SewnOnto>
 	<TribalTrophies_AdorningCeremony_Letter_Attendance>{ATTENDEES} of the {COMMUNITY} attended the {QUALITY} adorning ceremony, and the deeds of {PAWN_labelShort} have been recognized.</TribalTrophies_AdorningCeremony_Letter_Attendance>
 	<TribalTrophies_AdorningCeremony_Letter_Tale>Tale of Honor: "{0}"</TribalTrophies_AdorningCeremony_Letter_Tale>

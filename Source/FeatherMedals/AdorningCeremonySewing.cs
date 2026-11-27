@@ -57,12 +57,44 @@ public class RitualOutcomeEffectWorkerAdornTrophySewing : RitualOutcomeEffectWor
     {
     }
 
-    protected override bool TryGiveTrophy(Pawn adorned, Pawn presenter, AwardedTrophy featherTrophy, out string givenText)
+    protected override void GiveTrophy(AdorningContext context)
+    {
+        var trophy = context.trophy;
+        var adorned = context.adorned;
+        var pick = SewnEmbroideryUtility.PickSlot(adorned, trophy, adorned, out _);
+        var options = SewnEmbroideryUtility.SlotOptions(adorned, trophy, adorned);
+        if (pick == null || !TribalTrophiesMod.Settings.ChooseSewingSlot || options.Count < 2)
+        {
+            FinishSewing(context, pick);
+            return;
+        }
+
+        var presenterChoice = options.Find(option => option.Comp == pick.Value.comp && option.Slot == pick.Value.slot);
+        Find.WindowStack.Add(new Dialog_ChooseEmbroiderySlot(trophy, options, presenterChoice,
+            chosen => FinishSewing(context, (chosen.Comp, chosen.Slot))));
+    }
+
+    private void FinishSewing(AdorningContext context, (CompSewnEmbroideries comp, EmbroiderySlot slot)? target)
+    {
+        var previous = AwardedTrophyUtility.ApplyingCeremonyAdorning;
+        AwardedTrophyUtility.ApplyingCeremonyAdorning = true;
+        try
+        {
+            if (target != null && !target.Value.comp.CanSewFor(context.trophy, target.Value.slot, context.adorned))
+                target = SewnEmbroideryUtility.PickSlot(context.adorned, context.trophy, context.adorned, out _);
+
+            if (TrySew(context.adorned, context.presenter, context.trophy, target, out var givenText))
+                CompleteAdorning(context, givenText);
+        }
+        finally { AwardedTrophyUtility.ApplyingCeremonyAdorning = previous; }
+    }
+
+    private static bool TrySew(Pawn adorned, Pawn presenter, AwardedTrophy featherTrophy, (CompSewnEmbroideries comp, EmbroiderySlot slot)? target,
+        out string givenText)
     {
         givenText = null;
         var sewing = featherTrophy.Kind?.clothingSewing;
-        var target = sewing == null ? null : SewnEmbroideryUtility.PickSlot(adorned, featherTrophy, adorned, out _);
-        if (target == null)
+        if (sewing == null || target == null)
         {
             // the trophy stays as it was, put down where the presenter stands
             if (presenter.carryTracker?.CarriedThing == featherTrophy)

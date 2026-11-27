@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using RimWorld;
 using Verse;
 
@@ -52,17 +53,39 @@ public class RitualOutcomeEffectWorkerAdornTrophy : RitualOutcomeEffectWorker
             || adorned.apparel == null || adorned.story == null)
             return;
 
-        if (!TryGiveTrophy(adorned, presenter, featherTrophy, out var givenText))
-            return;
+        GiveTrophy(new AdorningContext(adorned, presenter, featherTrophy, totalPresence.Keys.ToList(), jobRitual.Map, jobRitual.selectedTarget));
+    }
+
+    protected class AdorningContext(Pawn adorned, Pawn presenter, AwardedTrophy trophy, List<Pawn> attendees, Map map, TargetInfo target)
+    {
+        public readonly Pawn adorned = adorned;
+        public readonly Pawn presenter = presenter;
+        public readonly AwardedTrophy trophy = trophy;
+        public readonly List<Pawn> attendees = attendees;
+        public readonly Map map = map;
+        public readonly TargetInfo target = target;
+    }
+
+    protected virtual void GiveTrophy(AdorningContext context)
+    {
+        if (TryGiveTrophy(context.adorned, context.presenter, context.trophy, out var givenText))
+            CompleteAdorning(context, givenText);
+    }
+
+    protected void CompleteAdorning(AdorningContext context, string givenText)
+    {
+        var featherTrophy = context.trophy;
+        var adorned = context.adorned;
+        var presenter = context.presenter;
 
         featherTrophy.adornedBy = new RememberedPawn(presenter);
-        featherTrophy.adorned = EventTime.Now(jobRitual.Map);
+        featherTrophy.adorned = EventTime.Now(context.map);
 
         TrophyCeremonyLedger.Instance?.Record(featherTrophy.adorned.tick);
 
-        var attendees = AdorningQuality.CountAttendees(totalPresence.Keys, adorned);
-        var totalColonists = AdorningQuality.CountPossibleAttendees(jobRitual.Map, adorned);
-        var roomImpressiveness = AdorningQuality.GetRoomImpressiveness(jobRitual.selectedTarget);
+        var attendees = AdorningQuality.CountAttendees(context.attendees, adorned);
+        var totalColonists = AdorningQuality.CountPossibleAttendees(context.map, adorned);
+        var roomImpressiveness = AdorningQuality.GetRoomImpressiveness(context.target);
         var trophyQualityBonus = AdorningQuality.GetTrophyQualityBonus(featherTrophy);
         
         var qualityScore = AdorningQuality.GetQualityScore(
@@ -82,7 +105,7 @@ public class RitualOutcomeEffectWorkerAdornTrophy : RitualOutcomeEffectWorker
         var memory = (Thought_Memory)ThoughtMaker.MakeThought(kind.adornedThought, stageIndex);
         adorned.needs?.mood?.thoughts.memories.TryGainMemory(memory);
 
-        foreach (var pawn in totalPresence.Keys)
+        foreach (var pawn in context.attendees)
         {
             if (pawn == adorned) continue;
             pawn.needs?.mood?.thoughts.memories.TryGainMemory(kind.witnessedThought);
