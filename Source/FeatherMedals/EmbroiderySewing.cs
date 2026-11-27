@@ -318,13 +318,13 @@ public class CompSewnEmbroideries : ThingComp, IThingHolder
             var reason = SewnEmbroideryUtility.PawnReason(pawn, candidates[0].Kind.clothingSewing, clothing, out var bench);
             if (reason != null)
             {
-                yield return new FloatMenuOption($"{label}: {reason}", null);
+                yield return new FloatMenuOption($"{label}: {reason}", null, clothing.def);
                 continue;
             }
 
             var slotLocal = slot;
             yield return new FloatMenuOption(label + "...", () =>
-                Find.WindowStack.Add(new FloatMenu(SewnEmbroideryUtility.SewCandidateOptions(this, pawn, bench, slotLocal, candidates))));
+                Find.WindowStack.Add(new FloatMenu(SewnEmbroideryUtility.SewCandidateOptions(this, pawn, bench, slotLocal, candidates))), clothing.def);
         }
 
         // unstitch: one option per filled slot
@@ -339,7 +339,7 @@ public class CompSewnEmbroideries : ThingComp, IThingHolder
             var reason = SewnEmbroideryUtility.PawnReason(pawn, sewing, clothing, out var bench);
             if (reason != null)
             {
-                yield return new FloatMenuOption($"{label}: {reason}", null);
+                yield return new FloatMenuOption($"{label}: {reason}", null, embroidery.def);
                 continue;
     }
 
@@ -348,7 +348,7 @@ public class CompSewnEmbroideries : ThingComp, IThingHolder
             {
                 this.SetPending(null, slotLocal);
                 SewnEmbroideryUtility.OrderJob(pawn, TribalTrophiesDefOf.TribalTrophies_Embroidery_Job_Unstitch, bench, clothing, null);
-            }), pawn, clothing);
+            }, embroidery.def), pawn, clothing);
         }
     }
 

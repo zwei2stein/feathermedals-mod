@@ -70,7 +70,7 @@ public static class SewnEmbroideryUtility
             var reason = ThingReason(pawn, embroidery);
             if (reason != null)
             {
-                options.Add(new FloatMenuOption($"{label}: {reason}", null));
+                options.Add(new FloatMenuOption($"{label}: {reason}", null, embroidery.def));
                 continue;
             }
 
@@ -159,7 +159,7 @@ public static class SewnEmbroideryUtility
                     continue;
                 var slotLocal = slot;
                 var trophyLocal = trophy;
-                options.Add(new FloatMenuOption($"{trophy.LabelCap} ({SlotLabel(slot)})", () => comp.Sew(trophyLocal, slotLocal)));
+                options.Add(new FloatMenuOption($"{trophy.LabelCap} ({SlotLabel(slot)})", () => comp.Sew(trophyLocal, slotLocal), trophy.def));
             }
         }
         if (options.Count == 0)
@@ -178,7 +178,7 @@ public static class SewnEmbroideryUtility
                 var taken = comp.Unstitch(slotLocal);
                 if (taken != null)
                     GenPlace.TryPlaceThing(taken, comp.parent.Position, comp.parent.Map, ThingPlaceMode.Near);
-            }));
+            }, embroidery.def));
         }
         return options;
     }
