@@ -13,6 +13,8 @@ public static class TrophyUIStyle
     public static readonly Color BiotechColor = new(107f / 255f, 182f / 255f, 187f / 255f); // #6bb6bb, developmental stages
     public static readonly Color SeparatorColor = new(1f, 1f, 1f, 0.15f);
     public static readonly Color MercilessGizmoTint = new(1f, 0.2f, 0.2f, 0.5f); // red wash over the gizmo background
+    public static readonly Color BadChoiceTint = new(1f, 0.2f, 0.2f, 0.15f);
+    public static readonly Color GoodChoiceTint = new(0.93f, 0.88f, 0.65f,  0.33f);
 
     // ===== Tabs =====
 

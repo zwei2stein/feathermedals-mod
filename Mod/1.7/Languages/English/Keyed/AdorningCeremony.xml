@@ -19,6 +19,7 @@
 	<TribalTrophies_AdorningCeremony_SlotDialog_Title>Sew {TROPHY} onto</TribalTrophies_AdorningCeremony_SlotDialog_Title>
 	<TribalTrophies_AdorningCeremony_SlotDialog_PresenterChoice>Default: {APPAREL} ({SLOT})</TribalTrophies_AdorningCeremony_SlotDialog_PresenterChoice>
 	<TribalTrophies_AdorningCeremony_SlotDialog_Option>{APPAREL} ({SLOT})</TribalTrophies_AdorningCeremony_SlotDialog_Option>
+	<TribalTrophies_AdorningCeremony_SlotDialog_Confirm>Sew onto {APPAREL} ({SLOT})</TribalTrophies_AdorningCeremony_SlotDialog_Confirm>
 	<TribalTrophies_AdorningCeremony_SlotDialog_HitPoints>{HP} durability</TribalTrophies_AdorningCeremony_SlotDialog_HitPoints>
 	<TribalTrophies_AdorningCeremony_SlotDialog_Tainted>tainted</TribalTrophies_AdorningCeremony_SlotDialog_Tainted>
 
