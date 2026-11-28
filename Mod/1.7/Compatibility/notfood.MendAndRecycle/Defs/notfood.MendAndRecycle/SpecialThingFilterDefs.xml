@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+	<SpecialThingFilterDef>
+		<defName>TribalTrophies_AllowUnadornedTrophies</defName>
+		<label>allow unadorned trophies</label>
+		<description>Allow trophies that have not been adorned to anyone yet.</description>
+		<parentCategory>TribalTrophies_Apparel_Trophies</parentCategory>
+		<allowedByDefault>true</allowedByDefault>
+		<saveKey>tribalTrophiesAllowUnadornedTrophies</saveKey>
+		<workerClass>TribalTrophies.SpecialThingFilterWorker_UnadornedTrophy</workerClass>
+	</SpecialThingFilterDef>
+
+</Defs>

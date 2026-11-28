@@ -4,6 +4,10 @@
         <li>/</li>
         <li>1.7</li>
         
+        <!-- features -->
+        
+        <li IfModActive="notfood.MendAndRecycle">1.7/Compatibility/notfood.MendAndRecycle</li>
+        
         <!-- scalps -->
 
         <li IfModActive="Ludeon.RimWorld.Royalty">1.7/Compatibility/Ludeon.RimWorld.Royalty</li> <!-- also embroideries -->

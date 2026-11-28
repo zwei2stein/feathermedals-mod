@@ -8,6 +8,10 @@
 	<ThingDef ParentName="ApparelBase" Name="TribalTrophies_Embroidery_Base" Abstract="True">
 		<thingClass>TribalTrophies.EmbroideryTrophy</thingClass>
 		<smeltable>false</smeltable>
+		<!-- not smeltable; read by recycler mods like MendAndRecycle -->
+		<smeltProducts>
+			<Dye>9</Dye>
+		</smeltProducts>
 		<inspectorTabs>
 			<li>TribalTrophies.ITab_TrophyRecord</li>
 			<li>ITab_Art</li>

@@ -72,5 +72,7 @@
     
     <li>BiomesTeam.BiomesPollutedLands</li> <!-- Biomes! Polluted Lands -->
 
+    <li>notfood.MendAndRecycle</li> <!-- MendAndRecycle -->
+    
   </loadAfter>
 </ModMetaData>

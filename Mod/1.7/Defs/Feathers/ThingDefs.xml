@@ -41,6 +41,10 @@
 	<ThingDef ParentName="ApparelBase" Name="TribalTrophies_Feather_Base" Abstract="True">
 		<thingClass>TribalTrophies.FeatherTrophy</thingClass>
 		<smeltable>false</smeltable>
+		<!-- not smeltable; read by recycler mods like MendAndRecycle -->
+		<smeltProducts>
+			<TribalTrophies_Trophy_Feather_Precursor_PristineFeather>9</TribalTrophies_Trophy_Feather_Precursor_PristineFeather>
+		</smeltProducts>
 		<inspectorTabs>
 			<li>TribalTrophies.ITab_TrophyRecord</li>
 		</inspectorTabs>

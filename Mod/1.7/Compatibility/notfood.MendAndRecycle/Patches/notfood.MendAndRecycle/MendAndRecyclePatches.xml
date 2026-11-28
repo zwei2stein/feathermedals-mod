@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+    
+    <Operation Class="PatchOperationConditional">
+        <xpath>Defs/RecipeDef[defName="RecycleApparel"]</xpath>
+        <match Class="PatchOperationConditional">
+            <xpath>Defs/RecipeDef[defName="RecycleApparel"]/defaultIngredientFilter</xpath>
+            <match Class="PatchOperationConditional">
+                <xpath>Defs/RecipeDef[defName="RecycleApparel"]/defaultIngredientFilter/specialFiltersToDisallow</xpath>
+                <match Class="PatchOperationAdd">
+                    <xpath>Defs/RecipeDef[defName="RecycleApparel"]/defaultIngredientFilter/specialFiltersToDisallow</xpath>
+                    <value>
+                        <li>TribalTrophies_AllowUnadornedTrophies</li>
+                    </value>
+                </match>
+                <nomatch Class="PatchOperationAdd">
+                    <xpath>Defs/RecipeDef[defName="RecycleApparel"]/defaultIngredientFilter</xpath>
+                    <value>
+                        <specialFiltersToDisallow>
+                            <li>TribalTrophies_AllowUnadornedTrophies</li>
+                        </specialFiltersToDisallow>
+                    </value>
+                </nomatch>
+            </match>
+            <nomatch Class="PatchOperationAdd">
+                <xpath>Defs/RecipeDef[defName="RecycleApparel"]</xpath>
+                <value>
+                    <defaultIngredientFilter>
+                        <categories>
+                            <li>Apparel</li>
+                        </categories>
+                        <specialFiltersToDisallow>
+                            <li>TribalTrophies_AllowUnadornedTrophies</li>
+                        </specialFiltersToDisallow>
+                    </defaultIngredientFilter>
+                </value>
+            </nomatch>
+        </match>
+    </Operation>
+
+</Patch>

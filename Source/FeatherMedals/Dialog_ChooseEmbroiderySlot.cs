@@ -78,7 +78,6 @@ public class Dialog_ChooseEmbroiderySlot : Window
 
     private void DrawRow(Rect rect, SewnEmbroideryUtility.SlotOption option, bool isPresenterChoice)
     {
-        // the checkmark shows the selection, so the presenter's choice can keep the poor background too
         if (option.Poor)
         {
             Widgets.DrawBoxSolid(rect, TrophyUIStyle.BadChoiceTint);
@@ -92,8 +91,6 @@ public class Dialog_ChooseEmbroiderySlot : Window
         else
             Widgets.DrawLightHighlight(rect);
         
-            
-
         Widgets.DrawHighlightIfMouseover(rect);
 
         var checkRect = new Rect(rect.xMax - CheckSize - 8f, rect.y + (rect.height - CheckSize) / 2f, CheckSize, CheckSize);
