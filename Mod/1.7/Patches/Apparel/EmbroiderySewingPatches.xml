@@ -360,10 +360,189 @@
         </value>
     </Operation>
 
+    <Operation Class="PatchOperationAddModExtension">
+        <xpath>/Defs/ThingDef[defName="Apparel_PowerArmor"]</xpath>
+        <value>
+            <li Class="TribalTrophies.EmbroiderySewnToClothing">
+                <front>
+                    <scale>0.35</scale>
+                    <offset>(0, 0, 0)</offset>
+                    <bodyTypes>
+                        <li>
+                            <bodyType>Fat</bodyType>
+                            <scale>0.137</scale>
+                            <offset>(-0.007, 0, -0.186)</offset>
+                        </li>
+                        <li>
+                            <bodyType>Male</bodyType>
+                            <scale>0.108</scale>
+                            <offset>(-0.001, 0, -0.151)</offset>
+                        </li>
+                        <li>
+                            <bodyType>Female</bodyType>
+                            <scale>0.073</scale>
+                            <offset>(-0.001, 0, -0.054)</offset>
+                        </li>
+                        <li>
+                            <bodyType>Thin</bodyType>
+                            <scale>0.102</scale>
+                            <offset>(-0.001, 0, -0.143)</offset>
+                        </li>
+                        <li>
+                            <bodyType>Hulk</bodyType>
+                            <scale>0.175</scale>
+                            <offset>(0.004, 0, -0.213)</offset>
+                        </li>
+                    </bodyTypes>
+                </front>
+                <back>
+                    <scale>0.4</scale>
+                    <offset>(0, 0, 0.05)</offset>
+                    <bodyTypes>
+                        <li>
+                            <bodyType>Fat</bodyType>
+                            <scale>0.23</scale>
+                            <offset>(-0.008, 0, 0.042)</offset>
+                        </li>
+                        <li>
+                            <bodyType>Male</bodyType>
+                            <scale>0.216</scale>
+                            <offset>(-0.008, 0, 0.016)</offset>
+                        </li>
+                        <li>
+                            <bodyType>Female</bodyType>
+                            <scale>0.132</scale>
+                            <offset>(0.001, 0, 0.032)</offset>
+                        </li>
+                        <li>
+                            <bodyType>Thin</bodyType>
+                            <scale>0.154</scale>
+                            <offset>(-0, 0, 0.001)</offset>
+                        </li>
+                        <li>
+                            <bodyType>Hulk</bodyType>
+                            <scale>0.287</scale>
+                            <offset>(-0.007, 0, 0.054)</offset>
+                        </li>
+                    </bodyTypes>
+                </back>
+            </li>
+        </value>
+    </Operation>
+
+    <Operation Class="PatchOperationAddModExtension">
+        <xpath>/Defs/ThingDef[defName="Apparel_PlateArmor"]</xpath>
+        <value>
+            <li Class="TribalTrophies.EmbroiderySewnToClothing">
+                <back>
+                    <scale>0.4</scale>
+                    <offset>(0, 0, 0.05)</offset>
+                    <bodyTypes>
+                        <li>
+                            <bodyType>Thin</bodyType>
+                            <scale>0.135</scale>
+                            <offset>(-0.009, 0, 0.153)</offset>
+                        </li>
+                        <li>
+                            <bodyType>Hulk</bodyType>
+                            <scale>0.217</scale>
+                            <offset>(0, 0, 0.196)</offset>
+                        </li>
+                        <li>
+                            <bodyType>Fat</bodyType>
+                            <scale>0.239</scale>
+                            <offset>(-0.008, 0, 0.148)</offset>
+                        </li>
+                        <li>
+                            <bodyType>Male</bodyType>
+                            <scale>0.133</scale>
+                            <offset>(0, 0, 0.113)</offset>
+                        </li>
+                        <li>
+                            <bodyType>Female</bodyType>
+                            <scale>0.132</scale>
+                            <offset>(0.001, 0, 0.153)</offset>
+                        </li>
+                    </bodyTypes>
+                </back>
+            </li>
+        </value>
+    </Operation>
+
+    <Operation Class="PatchOperationAddModExtension">
+        <xpath>/Defs/ThingDef[defName="Apparel_ArmorRecon"]</xpath>
+        <value>
+            <li Class="TribalTrophies.EmbroiderySewnToClothing">
+                <front>
+                    <scale>0.35</scale>
+                    <offset>(0, 0, 0)</offset>
+                    <bodyTypes>
+                        <li>
+                            <bodyType>Hulk</bodyType>
+                            <scale>0.13</scale>
+                            <offset>(0.272, 0, -0.11)</offset>
+                        </li>
+                        <li>
+                            <bodyType>Fat</bodyType>
+                            <scale>0.12</scale>
+                            <offset>(0.226, 0, -0.115)</offset>
+                        </li>
+                        <li>
+                            <bodyType>Male</bodyType>
+                            <scale>0.102</scale>
+                            <offset>(0.178, 0, -0.132)</offset>
+                        </li>
+                        <li>
+                            <bodyType>Female</bodyType>
+                            <scale>0.073</scale>
+                            <offset>(0.129, 0, -0.045)</offset>
+                        </li>
+                        <li>
+                            <bodyType>Thin</bodyType>
+                            <scale>0.063</scale>
+                            <offset>(0.089, 0, -0.11)</offset>
+                        </li>
+                    </bodyTypes>
+                </front>
+                <back>
+                    <scale>0.4</scale>
+                    <offset>(0, 0, 0.05)</offset>
+                    <bodyTypes>
+                        <li>
+                            <bodyType>Hulk</bodyType>
+                            <scale>0.293</scale>
+                            <offset>(-0.007, 0, 0.051)</offset>
+                        </li>
+                        <li>
+                            <bodyType>Fat</bodyType>
+                            <scale>0.303</scale>
+                            <offset>(0, 0, 0.042)</offset>
+                        </li>
+                        <li>
+                            <bodyType>Male</bodyType>
+                            <scale>0.255</scale>
+                            <offset>(-0.007, 0, 0.025)</offset>
+                        </li>
+                        <li>
+                            <bodyType>Female</bodyType>
+                            <scale>0.137</scale>
+                            <offset>(0.001, 0, 0.073)</offset>
+                        </li>
+                        <li>
+                            <bodyType>Thin</bodyType>
+                            <scale>0.148</scale>
+                            <offset>(-0.001, 0, -0.031)</offset>
+                        </li>
+                    </bodyTypes>
+                </back>
+            </li>
+        </value>
+    </Operation>
+
     <Operation Class="PatchOperationConditional">
-        <xpath>/Defs/ThingDef[defName="Apparel_Parka" or defName="Apparel_Duster" or defName="Apparel_Jacket" or defName="Apparel_FlakVest" or defName="Apparel_FlakJacket" or defName = "Apparel_Robe"]/apparel[not(renderNodeProperties)]</xpath>
+        <xpath>/Defs/ThingDef[defName="Apparel_Parka" or defName="Apparel_Duster" or defName="Apparel_Jacket" or defName="Apparel_FlakVest" or defName="Apparel_FlakJacket" or defName = "Apparel_Robe" or defName = "Apparel_PowerArmor" or defName = "Apparel_PlateArmor" or defName = "Apparel_ArmorRecon"]/apparel[not(renderNodeProperties)]</xpath>
         <match Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="Apparel_Parka" or defName="Apparel_Duster" or defName="Apparel_Jacket" or defName="Apparel_FlakVest" or defName="Apparel_FlakJacket" or defName = "Apparel_Robe"]/apparel[not(renderNodeProperties)]</xpath>
+            <xpath>/Defs/ThingDef[defName="Apparel_Parka" or defName="Apparel_Duster" or defName="Apparel_Jacket" or defName="Apparel_FlakVest" or defName="Apparel_FlakJacket" or defName = "Apparel_Robe" or defName = "Apparel_PowerArmor" or defName = "Apparel_PlateArmor" or defName = "Apparel_ArmorRecon"]/apparel[not(renderNodeProperties)]</xpath>
             <value>
                 <renderNodeProperties />
             </value>
@@ -371,7 +550,7 @@
     </Operation>
 
     <Operation Class="PatchOperationAdd">
-        <xpath>/Defs/ThingDef[defName="Apparel_Parka" or defName="Apparel_Duster" or defName="Apparel_Jacket" or defName="Apparel_FlakVest" or defName="Apparel_FlakJacket" or defName = "Apparel_Robe"]/apparel/renderNodeProperties</xpath>
+        <xpath>/Defs/ThingDef[defName="Apparel_Parka" or defName="Apparel_Duster" or defName="Apparel_Jacket" or defName="Apparel_FlakVest" or defName="Apparel_FlakJacket" or defName = "Apparel_Robe" or defName = "Apparel_PowerArmor" or defName = "Apparel_PlateArmor" or defName = "Apparel_ArmorRecon"]/apparel/renderNodeProperties</xpath>
         <value>
             <li Class="TribalTrophies.PawnRenderNodeProperties_SewnEmbroidery">
                 <debugLabel>Sewn embroidery (front)</debugLabel>
@@ -385,13 +564,6 @@
                 <overrideMeshSize>1</overrideMeshSize>
                 <slot>Back</slot>
             </li>
-        </value>
-    </Operation>
-
-    <Operation Class="PatchOperationAddModExtension">
-        <xpath>/Defs/ThingDef[defName="HandTailoringBench" or defName="ElectricTailoringBench"]</xpath>
-        <value>
-            <li Class="TribalTrophies.EmbroiderySewingBenchExtension" />
         </value>
     </Operation>
 

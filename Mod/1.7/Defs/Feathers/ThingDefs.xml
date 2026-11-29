@@ -42,9 +42,9 @@
 		<thingClass>TribalTrophies.FeatherTrophy</thingClass>
 		<smeltable>false</smeltable>
 		<!-- not smeltable; read by recycler mods like MendAndRecycle -->
-		<smeltProducts>
+		<costList>
 			<TribalTrophies_Trophy_Feather_Precursor_PristineFeather>9</TribalTrophies_Trophy_Feather_Precursor_PristineFeather>
-		</smeltProducts>
+		</costList>
 		<inspectorTabs>
 			<li>TribalTrophies.ITab_TrophyRecord</li>
 		</inspectorTabs>

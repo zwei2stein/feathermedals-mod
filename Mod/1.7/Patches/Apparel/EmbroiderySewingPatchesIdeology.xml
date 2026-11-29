@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+
+    <Operation Class="PatchOperationAddModExtension">
+        <xpath>/Defs/ThingDef[defName="Apparel_Burka"]</xpath>
+        <value>
+            <li Class="TribalTrophies.EmbroiderySewnToClothing">
+                <front>
+                    <scale>0.35</scale>
+                    <offset>(0, 0, 0)</offset>
+                    <bodyTypes>
+                        <li>
+                            <bodyType>Male</bodyType>
+                            <scale>0.116</scale>
+                            <offset>(0.196, 0, -0.388)</offset>
+                        </li>
+                        <li>
+                            <bodyType>Female</bodyType>
+                            <scale>0.109</scale>
+                            <offset>(0.2, 0, -0.375)</offset>
+                        </li>
+                        <li>
+                            <bodyType>Thin</bodyType>
+                            <scale>0.104</scale>
+                            <offset>(0.116, 0, -0.397)</offset>
+                        </li>
+                        <li>
+                            <bodyType>Hulk</bodyType>
+                            <scale>0.169</scale>
+                            <offset>(0.206, 0, -0.401)</offset>
+                        </li>
+                        <li>
+                            <bodyType>Fat</bodyType>
+                            <scale>0.156</scale>
+                            <offset>(0.268, 0, -0.377)</offset>
+                        </li>
+                    </bodyTypes>
+                </front>
+                <back>
+                    <scale>0.4</scale>
+                    <offset>(0, 0, 0.05)</offset>
+                    <bodyTypes>
+                        <li>
+                            <bodyType>Male</bodyType>
+                            <scale>0.4</scale>
+                            <offset>(-0.007, 0, -0.167)</offset>
+                        </li>
+                        <li>
+                            <bodyType>Female</bodyType>
+                            <scale>0.311</scale>
+                            <offset>(0.001, 0, -0.272)</offset>
+                        </li>
+                        <li>
+                            <bodyType>Thin</bodyType>
+                            <scale>0.263</scale>
+                            <offset>(-0.001, 0, -0.237)</offset>
+                        </li>
+                        <li>
+                            <bodyType>Hulk</bodyType>
+                            <scale>0.366</scale>
+                            <offset>(-0.001, 0, -0.266)</offset>
+                        </li>
+                        <li>
+                            <bodyType>Fat</bodyType>
+                            <scale>0.409</scale>
+                            <offset>(0, 0, -0.2)</offset>
+                        </li>
+                    </bodyTypes>
+                </back>
+            </li>
+        </value>
+    </Operation>
+
+    <Operation Class="PatchOperationConditional">
+        <xpath>/Defs/ThingDef[defName="Apparel_Burka"]/apparel[not(renderNodeProperties)]</xpath>
+        <match Class="PatchOperationAdd">
+            <xpath>/Defs/ThingDef[defName="Apparel_Burka"]/apparel[not(renderNodeProperties)]</xpath>
+            <value>
+                <renderNodeProperties />
+            </value>
+        </match>
+    </Operation>
+
+    <Operation Class="PatchOperationAdd">
+        <xpath>/Defs/ThingDef[defName="Apparel_Burka"]/apparel/renderNodeProperties</xpath>
+        <value>
+            <li Class="TribalTrophies.PawnRenderNodeProperties_SewnEmbroidery">
+                <debugLabel>Sewn embroidery (front)</debugLabel>
+                <parentTagDef>ApparelBody</parentTagDef>
+                <overrideMeshSize>1</overrideMeshSize>
+                <slot>Front</slot>
+            </li>
+            <li Class="TribalTrophies.PawnRenderNodeProperties_SewnEmbroidery">
+                <debugLabel>Sewn embroidery (back)</debugLabel>
+                <parentTagDef>ApparelBody</parentTagDef>
+                <overrideMeshSize>1</overrideMeshSize>
+                <slot>Back</slot>
+            </li>
+        </value>
+    </Operation>
+
+</Patch>

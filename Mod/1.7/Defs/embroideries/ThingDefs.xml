@@ -9,9 +9,9 @@
 		<thingClass>TribalTrophies.EmbroideryTrophy</thingClass>
 		<smeltable>false</smeltable>
 		<!-- not smeltable; read by recycler mods like MendAndRecycle -->
-		<smeltProducts>
+		<costList>
 			<Dye>9</Dye>
-		</smeltProducts>
+		</costList>
 		<inspectorTabs>
 			<li>TribalTrophies.ITab_TrophyRecord</li>
 			<li>ITab_Art</li>

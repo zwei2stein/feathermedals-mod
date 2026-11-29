@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+
+    <Operation Class="PatchOperationAddModExtension">
+        <xpath>/Defs/ThingDef[defName="Apparel_LabCoat"]</xpath>
+        <value>
+            <li Class="TribalTrophies.EmbroiderySewnToClothing">
+                <back>
+                    <scale>0.4</scale>
+                    <offset>(0, 0, 0.05)</offset>
+                    <bodyTypes>
+                        <li>
+                            <bodyType>Hulk</bodyType>
+                            <scale>0.447</scale>
+                            <offset>(0.006, 0, -0.105)</offset>
+                        </li>
+                        <li>
+                            <bodyType>Fat</bodyType>
+                            <scale>0.488</scale>
+                            <offset>(0, 0, -0.073)</offset>
+                        </li>
+                        <li>
+                            <bodyType>Thin</bodyType>
+                            <scale>0.208</scale>
+                            <offset>(0, 0, -0.093)</offset>
+                        </li>
+                        <li>
+                            <bodyType>Female</bodyType>
+                            <scale>0.316</scale>
+                            <offset>(0, 0, -0.128)</offset>
+                        </li>
+                        <li>
+                            <bodyType>Male</bodyType>
+                            <scale>0.412</scale>
+                            <offset>(0, 0, -0.103)</offset>
+                        </li>
+                    </bodyTypes>
+                </back>
+            </li>
+        </value>
+    </Operation>
+
+    <Operation Class="PatchOperationConditional">
+        <xpath>/Defs/ThingDef[defName="Apparel_LabCoat"]/apparel[not(renderNodeProperties)]</xpath>
+        <match Class="PatchOperationAdd">
+            <xpath>/Defs/ThingDef[defName="Apparel_LabCoat"]/apparel[not(renderNodeProperties)]</xpath>
+            <value>
+                <renderNodeProperties />
+            </value>
+        </match>
+    </Operation>
+
+    <Operation Class="PatchOperationAdd">
+        <xpath>/Defs/ThingDef[defName="Apparel_LabCoat"]/apparel/renderNodeProperties</xpath>
+        <value>
+            <li Class="TribalTrophies.PawnRenderNodeProperties_SewnEmbroidery">
+                <debugLabel>Sewn embroidery (front)</debugLabel>
+                <parentTagDef>ApparelBody</parentTagDef>
+                <overrideMeshSize>1</overrideMeshSize>
+                <slot>Front</slot>
+            </li>
+            <li Class="TribalTrophies.PawnRenderNodeProperties_SewnEmbroidery">
+                <debugLabel>Sewn embroidery (back)</debugLabel>
+                <parentTagDef>ApparelBody</parentTagDef>
+                <overrideMeshSize>1</overrideMeshSize>
+                <slot>Back</slot>
+            </li>
+        </value>
+    </Operation>
+
+</Patch>
