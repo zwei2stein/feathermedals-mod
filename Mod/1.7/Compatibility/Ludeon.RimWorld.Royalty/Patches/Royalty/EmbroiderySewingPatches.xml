@@ -500,29 +500,29 @@
                     <offset>(0, 0, 0)</offset>
                     <bodyTypes>
                         <li>
-                            <bodyType>Fat</bodyType>
-                            <scale>0.137</scale>
-                            <offset>(-0.007, 0, -0.186)</offset>
-                        </li>
-                        <li>
                             <bodyType>Male</bodyType>
                             <scale>0.108</scale>
-                            <offset>(-0.001, 0, -0.151)</offset>
+                            <offset>(-0.001, 0, -0.258)</offset>
                         </li>
                         <li>
                             <bodyType>Female</bodyType>
-                            <scale>0.073</scale>
-                            <offset>(-0.001, 0, -0.054)</offset>
+                            <scale>0.116</scale>
+                            <offset>(-0.001, 0, -0.248)</offset>
                         </li>
                         <li>
                             <bodyType>Thin</bodyType>
                             <scale>0.102</scale>
-                            <offset>(-0.001, 0, -0.143)</offset>
+                            <offset>(-0.001, 0, -0.242)</offset>
                         </li>
                         <li>
                             <bodyType>Hulk</bodyType>
-                            <scale>0.175</scale>
-                            <offset>(0.004, 0, -0.213)</offset>
+                            <scale>0.147</scale>
+                            <offset>(0.004, 0, -0.358)</offset>
+                        </li>
+                        <li>
+                            <bodyType>Fat</bodyType>
+                            <scale>0.137</scale>
+                            <offset>(0.002, 0, -0.341)</offset>
                         </li>
                     </bodyTypes>
                 </front>
@@ -531,29 +531,29 @@
                     <offset>(0, 0, 0.05)</offset>
                     <bodyTypes>
                         <li>
-                            <bodyType>Fat</bodyType>
-                            <scale>0.23</scale>
-                            <offset>(-0.008, 0, 0.042)</offset>
-                        </li>
-                        <li>
                             <bodyType>Male</bodyType>
-                            <scale>0.216</scale>
-                            <offset>(-0.008, 0, 0.016)</offset>
+                            <scale>0.102</scale>
+                            <offset>(0.001, 0, -0.11)</offset>
                         </li>
                         <li>
                             <bodyType>Female</bodyType>
                             <scale>0.132</scale>
-                            <offset>(0.001, 0, 0.032)</offset>
+                            <offset>(0.01, 0, -0.098)</offset>
                         </li>
                         <li>
                             <bodyType>Thin</bodyType>
-                            <scale>0.154</scale>
-                            <offset>(-0, 0, 0.001)</offset>
+                            <scale>0.1</scale>
+                            <offset>(0, 0, -0.125)</offset>
                         </li>
                         <li>
                             <bodyType>Hulk</bodyType>
-                            <scale>0.287</scale>
-                            <offset>(-0.007, 0, 0.054)</offset>
+                            <scale>0.195</scale>
+                            <offset>(0.001, 0, -0.196)</offset>
+                        </li>
+                        <li>
+                            <bodyType>Fat</bodyType>
+                            <scale>0.12</scale>
+                            <offset>(0.001, 0, -0.125)</offset>
                         </li>
                     </bodyTypes>
                 </back>
@@ -570,29 +570,29 @@
                     <offset>(0, 0, 0)</offset>
                     <bodyTypes>
                         <li>
-                            <bodyType>Fat</bodyType>
-                            <scale>0.137</scale>
-                            <offset>(-0.007, 0, -0.186)</offset>
-                        </li>
-                        <li>
                             <bodyType>Male</bodyType>
                             <scale>0.108</scale>
-                            <offset>(-0.001, 0, -0.151)</offset>
+                            <offset>(-0.001, 0, -0.258)</offset>
                         </li>
                         <li>
                             <bodyType>Female</bodyType>
-                            <scale>0.073</scale>
-                            <offset>(-0.001, 0, -0.054)</offset>
+                            <scale>0.116</scale>
+                            <offset>(-0.001, 0, -0.248)</offset>
                         </li>
                         <li>
                             <bodyType>Thin</bodyType>
                             <scale>0.102</scale>
-                            <offset>(-0.001, 0, -0.143)</offset>
+                            <offset>(-0.001, 0, -0.242)</offset>
                         </li>
                         <li>
                             <bodyType>Hulk</bodyType>
-                            <scale>0.175</scale>
-                            <offset>(0.004, 0, -0.213)</offset>
+                            <scale>0.147</scale>
+                            <offset>(0.004, 0, -0.358)</offset>
+                        </li>
+                        <li>
+                            <bodyType>Fat</bodyType>
+                            <scale>0.137</scale>
+                            <offset>(0.002, 0, -0.341)</offset>
                         </li>
                     </bodyTypes>
                 </front>
@@ -601,29 +601,29 @@
                     <offset>(0, 0, 0.05)</offset>
                     <bodyTypes>
                         <li>
-                            <bodyType>Fat</bodyType>
-                            <scale>0.23</scale>
-                            <offset>(-0.008, 0, 0.042)</offset>
-                        </li>
-                        <li>
                             <bodyType>Male</bodyType>
-                            <scale>0.216</scale>
-                            <offset>(-0.008, 0, 0.016)</offset>
+                            <scale>0.102</scale>
+                            <offset>(0.001, 0, -0.11)</offset>
                         </li>
                         <li>
                             <bodyType>Female</bodyType>
                             <scale>0.132</scale>
-                            <offset>(0.001, 0, 0.032)</offset>
+                            <offset>(0.01, 0, -0.098)</offset>
                         </li>
                         <li>
                             <bodyType>Thin</bodyType>
-                            <scale>0.154</scale>
-                            <offset>(-0, 0, 0.001)</offset>
+                            <scale>0.1</scale>
+                            <offset>(0, 0, -0.125)</offset>
                         </li>
                         <li>
                             <bodyType>Hulk</bodyType>
-                            <scale>0.287</scale>
-                            <offset>(-0.007, 0, 0.054)</offset>
+                            <scale>0.195</scale>
+                            <offset>(0.001, 0, -0.196)</offset>
+                        </li>
+                        <li>
+                            <bodyType>Fat</bodyType>
+                            <scale>0.12</scale>
+                            <offset>(0.001, 0, -0.125)</offset>
                         </li>
                     </bodyTypes>
                 </back>
@@ -640,29 +640,29 @@
                     <offset>(0, 0, 0)</offset>
                     <bodyTypes>
                         <li>
-                            <bodyType>Fat</bodyType>
-                            <scale>0.137</scale>
-                            <offset>(-0.007, 0, -0.186)</offset>
-                        </li>
-                        <li>
                             <bodyType>Male</bodyType>
                             <scale>0.108</scale>
-                            <offset>(-0.001, 0, -0.151)</offset>
+                            <offset>(-0.001, 0, -0.258)</offset>
                         </li>
                         <li>
                             <bodyType>Female</bodyType>
-                            <scale>0.073</scale>
-                            <offset>(-0.001, 0, -0.054)</offset>
+                            <scale>0.116</scale>
+                            <offset>(-0.001, 0, -0.248)</offset>
                         </li>
                         <li>
                             <bodyType>Thin</bodyType>
                             <scale>0.102</scale>
-                            <offset>(-0.001, 0, -0.143)</offset>
+                            <offset>(-0.001, 0, -0.242)</offset>
                         </li>
                         <li>
                             <bodyType>Hulk</bodyType>
-                            <scale>0.175</scale>
-                            <offset>(0.004, 0, -0.213)</offset>
+                            <scale>0.147</scale>
+                            <offset>(0.004, 0, -0.358)</offset>
+                        </li>
+                        <li>
+                            <bodyType>Fat</bodyType>
+                            <scale>0.137</scale>
+                            <offset>(0.002, 0, -0.341)</offset>
                         </li>
                     </bodyTypes>
                 </front>
@@ -671,29 +671,29 @@
                     <offset>(0, 0, 0.05)</offset>
                     <bodyTypes>
                         <li>
-                            <bodyType>Fat</bodyType>
-                            <scale>0.23</scale>
-                            <offset>(-0.008, 0, 0.042)</offset>
-                        </li>
-                        <li>
                             <bodyType>Male</bodyType>
-                            <scale>0.216</scale>
-                            <offset>(-0.008, 0, 0.016)</offset>
+                            <scale>0.102</scale>
+                            <offset>(0.001, 0, -0.11)</offset>
                         </li>
                         <li>
                             <bodyType>Female</bodyType>
                             <scale>0.132</scale>
-                            <offset>(0.001, 0, 0.032)</offset>
+                            <offset>(0.01, 0, -0.098)</offset>
                         </li>
                         <li>
                             <bodyType>Thin</bodyType>
-                            <scale>0.154</scale>
-                            <offset>(-0, 0, 0.001)</offset>
+                            <scale>0.1</scale>
+                            <offset>(0, 0, -0.125)</offset>
                         </li>
                         <li>
                             <bodyType>Hulk</bodyType>
-                            <scale>0.287</scale>
-                            <offset>(-0.007, 0, 0.054)</offset>
+                            <scale>0.195</scale>
+                            <offset>(0.001, 0, -0.196)</offset>
+                        </li>
+                        <li>
+                            <bodyType>Fat</bodyType>
+                            <scale>0.12</scale>
+                            <offset>(0.001, 0, -0.125)</offset>
                         </li>
                     </bodyTypes>
                 </back>
@@ -702,9 +702,9 @@
     </Operation>
     
     <Operation Class="PatchOperationConditional">
-        <xpath>/Defs/ThingDef[defName="Apparel_PsyfocusVestor" or defName="Apparel_VestRoyal" or defName="Apparel_Cape" or defName="Apparel_ArmorLocust" or defName="Apparel_ArmorReconPrestige" or defName="Apparel_ArmorMarineGrenadier" or defName="Apparel_ArmorMarinePrestige" or defName="Apparel_ArmorCataphract" or defName="Apparel_ArmorCataphractPrestige" or defName="Apparel_ArmorCataphractPhoenix"]/apparel[not(renderNodeProperties)]</xpath>
+        <xpath>/Defs/ThingDef[@Name="ApparelArmorCataphractBase"]/apparel[not(renderNodeProperties)]</xpath>
         <match Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="Apparel_PsyfocusVest" or defName="Apparel_VestRoyal" or defName="Apparel_Cape" or defName="Apparel_ArmorLocust" or defName="Apparel_ArmorReconPrestige" or defName="Apparel_ArmorMarineGrenadier" or defName="Apparel_ArmorMarinePrestige" or defName="Apparel_ArmorCataphract" or defName="Apparel_ArmorCataphractPrestige" or defName="Apparel_ArmorCataphractPhoenix"]/apparel[not(renderNodeProperties)]</xpath>
+            <xpath>/Defs/ThingDef[@Name="ApparelArmorCataphractBase"]/apparel[not(renderNodeProperties)]</xpath>
             <value>
                 <renderNodeProperties />
             </value>
@@ -712,7 +712,35 @@
     </Operation>
 
     <Operation Class="PatchOperationAdd">
-        <xpath>/Defs/ThingDef[defName="Apparel_PsyfocusVest" or defName="Apparel_VestRoyal" or defName="Apparel_Cape" or defName="Apparel_ArmorLocust" or defName="Apparel_ArmorReconPrestige" or defName="Apparel_ArmorMarineGrenadier" or defName="Apparel_ArmorMarinePrestige" or defName="Apparel_ArmorCataphract" or defName="Apparel_ArmorCataphractPrestige" or defName="Apparel_ArmorCataphractPhoenix"]/apparel/renderNodeProperties</xpath>
+        <xpath>/Defs/ThingDef[@Name="ApparelArmorCataphractBase"]/apparel/renderNodeProperties</xpath>
+        <value>
+            <li Class="TribalTrophies.PawnRenderNodeProperties_SewnEmbroidery">
+                <debugLabel>Sewn embroidery (front)</debugLabel>
+                <parentTagDef>ApparelBody</parentTagDef>
+                <overrideMeshSize>1</overrideMeshSize>
+                <slot>Front</slot>
+            </li>
+            <li Class="TribalTrophies.PawnRenderNodeProperties_SewnEmbroidery">
+                <debugLabel>Sewn embroidery (back)</debugLabel>
+                <parentTagDef>ApparelBody</parentTagDef>
+                <overrideMeshSize>1</overrideMeshSize>
+                <slot>Back</slot>
+            </li>
+        </value>
+    </Operation>
+    
+    <Operation Class="PatchOperationConditional">
+        <xpath>/Defs/ThingDef[defName="Apparel_PsyfocusVest" or defName="Apparel_VestRoyal" or defName="Apparel_Cape" or defName="Apparel_ArmorLocust" or defName="Apparel_ArmorReconPrestige" or defName="Apparel_ArmorMarineGrenadier" or defName="Apparel_ArmorMarinePrestige"]/apparel[not(renderNodeProperties)]</xpath>
+        <match Class="PatchOperationAdd">
+            <xpath>/Defs/ThingDef[defName="Apparel_PsyfocusVest" or defName="Apparel_VestRoyal" or defName="Apparel_Cape" or defName="Apparel_ArmorLocust" or defName="Apparel_ArmorReconPrestige" or defName="Apparel_ArmorMarineGrenadier" or defName="Apparel_ArmorMarinePrestige"]/apparel[not(renderNodeProperties)]</xpath>
+            <value>
+                <renderNodeProperties />
+            </value>
+        </match>
+    </Operation>
+
+    <Operation Class="PatchOperationAdd">
+        <xpath>/Defs/ThingDef[defName="Apparel_PsyfocusVest" or defName="Apparel_VestRoyal" or defName="Apparel_Cape" or defName="Apparel_ArmorLocust" or defName="Apparel_ArmorReconPrestige" or defName="Apparel_ArmorMarineGrenadier" or defName="Apparel_ArmorMarinePrestige"]/apparel/renderNodeProperties</xpath>
         <value>
             <li Class="TribalTrophies.PawnRenderNodeProperties_SewnEmbroidery">
                 <debugLabel>Sewn embroidery (front)</debugLabel>
