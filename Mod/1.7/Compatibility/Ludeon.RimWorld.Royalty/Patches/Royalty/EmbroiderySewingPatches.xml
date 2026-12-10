@@ -571,28 +571,28 @@
                     <bodyTypes>
                         <li>
                             <bodyType>Male</bodyType>
-                            <scale>0.108</scale>
-                            <offset>(-0.001, 0, -0.258)</offset>
+                            <scale>0.114</scale>
+                            <offset>(-0.001, 0, -0.223)</offset>
                         </li>
                         <li>
                             <bodyType>Female</bodyType>
-                            <scale>0.116</scale>
-                            <offset>(-0.001, 0, -0.248)</offset>
+                            <scale>0.142</scale>
+                            <offset>(-0.001, 0, -0.188)</offset>
                         </li>
                         <li>
                             <bodyType>Thin</bodyType>
                             <scale>0.102</scale>
-                            <offset>(-0.001, 0, -0.242)</offset>
+                            <offset>(-0.001, 0, -0.197)</offset>
                         </li>
                         <li>
                             <bodyType>Hulk</bodyType>
-                            <scale>0.147</scale>
-                            <offset>(0.004, 0, -0.358)</offset>
+                            <scale>0.159</scale>
+                            <offset>(-0.004, 0, -0.299)</offset>
                         </li>
                         <li>
                             <bodyType>Fat</bodyType>
-                            <scale>0.137</scale>
-                            <offset>(0.002, 0, -0.341)</offset>
+                            <scale>0.152</scale>
+                            <offset>(0.002, 0, -0.29)</offset>
                         </li>
                     </bodyTypes>
                 </front>
@@ -672,28 +672,28 @@
                     <bodyTypes>
                         <li>
                             <bodyType>Male</bodyType>
-                            <scale>0.102</scale>
-                            <offset>(0.001, 0, -0.11)</offset>
+                            <scale>0.214</scale>
+                            <offset>(0.001, 0, -0.024)</offset>
                         </li>
                         <li>
                             <bodyType>Female</bodyType>
-                            <scale>0.132</scale>
-                            <offset>(0.01, 0, -0.098)</offset>
+                            <scale>0.176</scale>
+                            <offset>(0.002, 0, 0.034)</offset>
                         </li>
                         <li>
                             <bodyType>Thin</bodyType>
-                            <scale>0.1</scale>
-                            <offset>(0, 0, -0.125)</offset>
+                            <scale>0.176</scale>
+                            <offset>(0.008, 0, 0.032)</offset>
                         </li>
                         <li>
                             <bodyType>Hulk</bodyType>
-                            <scale>0.195</scale>
-                            <offset>(0.001, 0, -0.196)</offset>
+                            <scale>0.31</scale>
+                            <offset>(0.001, 0, -0.065)</offset>
                         </li>
                         <li>
                             <bodyType>Fat</bodyType>
-                            <scale>0.12</scale>
-                            <offset>(0.001, 0, -0.125)</offset>
+                            <scale>0.259</scale>
+                            <offset>(0.001, 0, 0.038)</offset>
                         </li>
                     </bodyTypes>
                 </back>

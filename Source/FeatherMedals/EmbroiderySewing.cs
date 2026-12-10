@@ -99,6 +99,8 @@ public class EmbroiderySlotProperties
 
     public Vector3 OffsetFor(BodyTypeDef bodyType) => BodyTypeOf(bodyType)?.offset ?? offset;
 
+    public float RotationFor(BodyTypeDef bodyType) => BodyTypeOf(bodyType)?.rotation ?? 0f;
+
     private EmbroiderySlotBodyType BodyTypeOf(BodyTypeDef bodyType)
     {
         if (bodyTypes == null || bodyType == null)
@@ -132,6 +134,7 @@ public class EmbroiderySlotBodyType
     public BodyTypeDef bodyType;
     public float? scale;
     public Vector3? offset;
+    public float rotation;
 }
 
 public class EmbroiderySewingBenchExtension : DefModExtension

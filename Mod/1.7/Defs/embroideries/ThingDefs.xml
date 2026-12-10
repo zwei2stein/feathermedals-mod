@@ -577,11 +577,60 @@
 		</modExtensions>
 		<uiOrder>20</uiOrder>
 	</ThingDef>
+
+	<ThingDef ParentName="TribalTrophies_Embroidery_BaseOrnate">
+		<defName>TribalTrophies_Trophy_Embroidery_BadgeOfTheGeneral</defName>
+		<label>embroidery: badge of the general</label>
+		<description>Embroidery depicting badge of the general, awarded to a capable troop leader.</description>
+		<graphicData>
+			<texPath>Things/Embroideries/BadgeOfTheGeneral</texPath>
+		</graphicData>
+		<equippedStatOffsets>
+			<MentalBreakThreshold>0.1</MentalBreakThreshold>
+			<SocialImpact>0.10</SocialImpact>
+			<PawnTrapSpringChance>-0.15</PawnTrapSpringChance>
+			<MeleeHitChance>0.10</MeleeHitChance>
+			<ShootingAccuracyPawn>0.10</ShootingAccuracyPawn>
+		</equippedStatOffsets>
+		<modExtensions>
+			<li Class="TribalTrophies.TrophyExtension">
+				<kind>TribalTrophies_TrophyKind_Embroidery</kind>
+				<removesTraits>
+					<li>
+						<trait>Nerves</trait>
+						<degree>-2</degree>
+						<chance>0.02</chance>
+					</li>
+					<li>
+						<trait>Nerves</trait>
+						<degree>-1</degree>
+						<chance>0.02</chance>
+					</li>
+				</removesTraits>
+				<addsTraits>
+					<li>
+						<trait>Nerves</trait>
+						<degree>1</degree>
+						<chance>0.05</chance>
+					</li>
+					<li>
+						<trait>Nerves</trait>
+						<degree>2</degree>
+						<chance>0.05</chance>
+					</li>
+					<li MayRequire="zal.illithid">
+						<trait>GS_TArrogant</trait>
+						<chance>0.02</chance>
+					</li>
+				</addsTraits>
+			</li>
+		</modExtensions>
+		<uiOrder>20</uiOrder>
+	</ThingDef>
 	
 	<!--
 	TODO:
 
-	BadgeOfTheGeneral.png
 	BadgeOfTheCapableNoble.png
 	BadgeOfTheEmissary.png
 	BadgeOfTheUnprovenNoble.png

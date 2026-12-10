@@ -182,6 +182,7 @@ public static class SewnEmbroideryDebugTools
             // where the mesh center ends up (see PawnRenderTree.ComputeMatrix), which is the slot offset without debug changes
             var offset = nodeOffset + pivot - rotation * Vector3.Scale(nodeScale, pivot);
             var scale = nodeScale.x / sewn.Props.drawSize.x;
+            var angle = Mathf.DeltaAngle(0f, rotation.eulerAngles.y);
             var slot = sewn.Slot == EmbroiderySlot.Front ? "front" : "back";
 
             sb.AppendLine($"{apparel.def.defName} <{slot}> <bodyTypes>:");
@@ -189,9 +190,9 @@ public static class SewnEmbroideryDebugTools
             sb.AppendLine($"\t<bodyType>{bodyType.defName}</bodyType>");
             sb.AppendLine($"\t<scale>{Format(scale)}</scale>");
             sb.AppendLine($"\t<offset>({Format(offset.x)}, {Format(offset.y)}, {Format(offset.z)})</offset>");
+            if (Mathf.Abs(angle) >= 0.0005f)
+                sb.AppendLine($"\t<rotation>{Format(angle)}</rotation>");
             sb.AppendLine("</li>");
-            if (sewn.debugAngleOffset != 0f)
-                sb.AppendLine($"Debug angle {Format(sewn.debugAngleOffset)} is not part of the slot.");
         }
 
         if (node.children == null)
@@ -228,5 +229,15 @@ public class PawnRenderSubWorker_SewnEmbroidery : PawnRenderSubWorker
     {
         if (node is PawnRenderNode_SewnEmbroidery sewn && sewn.SlotProps != null)
             scale *= sewn.SlotProps.ScaleFor(parms.pawn.story?.bodyType);
+    }
+
+    public override void TransformRotation(PawnRenderNode node, PawnDrawParms parms, ref Quaternion rotation)
+    {
+        if (node is not PawnRenderNode_SewnEmbroidery sewn || sewn.SlotProps == null)
+            return;
+
+        var angle = sewn.SlotProps.RotationFor(parms.pawn.story?.bodyType);
+        if (angle != 0f)
+            rotation = Quaternion.AngleAxis(angle, Vector3.up) * rotation;
     }
 }
