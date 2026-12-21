@@ -34,7 +34,7 @@ public class PawnRenderNode_SewnEmbroidery : PawnRenderNode_Apparel
     public AwardedTrophy Embroidery => apparel?.TryGetComp<CompSewnEmbroideries>()?.EmbroideryIn(Slot);
 
     public EmbroiderySlotProperties SlotProps =>
-        apparel?.def.GetModExtension<EmbroiderySewnToClothing>()?.PropsFor(Slot);
+        apparel?.def.GetModExtension<EmbroiderySewnToClothing>()?.PropsFor(Slot, apparel.StyleDef);
 
     public PawnRenderNode GarmentNode
     {
@@ -185,7 +185,15 @@ public static class SewnEmbroideryDebugTools
             var angle = Mathf.DeltaAngle(0f, rotation.eulerAngles.y);
             var slot = sewn.Slot == EmbroiderySlot.Front ? "front" : "back";
 
-            sb.AppendLine($"{apparel.def.defName} <{slot}> <bodyTypes>:");
+            var style = apparel.StyleDef;
+            var styleInfo = "";
+            if (style != null)
+            {
+                var ownEntry = apparel.def.GetModExtension<EmbroiderySewnToClothing>().HasOwnStyleSlot(sewn.Slot, style);
+                styleInfo = $" style {style.defName} ({(ownEntry ? "own entry" : "default")})";
+            }
+
+            sb.AppendLine($"{apparel.def.defName}{styleInfo} <{slot}> <bodyTypes>:");
             sb.AppendLine("<li>");
             sb.AppendLine($"\t<bodyType>{bodyType.defName}</bodyType>");
             sb.AppendLine($"\t<scale>{Format(scale)}</scale>");

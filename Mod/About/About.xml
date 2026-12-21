@@ -57,6 +57,7 @@
     <li>V.Rooboid.Faun</li>
     <li>aiecy.avianencyclopedia</li>
     <li>aiecy.poultryencyclopedia</li>
+    <li>zal.illithid</li>
 
     <!-- stats and traits of these mods are used by trophies when the mod is active -->
     <li>OskarPotocki.VanillaFactionsExpanded.Core</li> <!-- Vanilla Expanded Framework -->
@@ -73,6 +74,9 @@
     <li>BiomesTeam.BiomesPollutedLands</li> <!-- Biomes! Polluted Lands -->
 
     <li>notfood.MendAndRecycle</li> <!-- MendAndRecycle -->
+    
+    <!-- styles -->
+    <li>Gerrymon.GreekcoreStyle</li>
     
   </loadAfter>
 </ModMetaData>

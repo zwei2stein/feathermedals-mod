@@ -54,27 +54,101 @@ public enum EmbroiderySlot
 }
 
 // Clothing that accepts sewn trophies: which slots it has and where they are drawn.
+// front/back are for unstyled clothing; styled clothing uses its styles entry, see PropsFor.
 public class EmbroiderySewnToClothing : DefModExtension
 {
     public EmbroiderySlotProperties front;
     public EmbroiderySlotProperties back;
 
-    public EmbroiderySlotProperties PropsFor(EmbroiderySlot slot) => slot == EmbroiderySlot.Front ? front : back;
+    public List<EmbroiderySlotStyle> styles;
 
-    public bool HasSlot(EmbroiderySlot slot) => PropsFor(slot) != null;
+    // Slot definition, taking into account item style if any.
+    public EmbroiderySlotProperties PropsFor(EmbroiderySlot slot, ThingStyleDef style)
+    {
+        if (style == null)
+            return BasePropsFor(slot);
+
+        var entry = EntryFor(style);
+        if (entry != null)
+            return entry.PropsFor(slot) ?? (entry.inheritDefault ? BasePropsFor(slot) : null);
+        return style.wornGraphicPath.NullOrEmpty() ? BasePropsFor(slot) : null;
+    }
+
+    public bool HasSlot(EmbroiderySlot slot, ThingStyleDef style) => PropsFor(slot, style) != null;
+
+    // the slot comes from the style's own entry, not from front/back
+    public bool HasOwnStyleSlot(EmbroiderySlot slot, ThingStyleDef style) => style != null && EntryFor(style)?.PropsFor(slot) != null;
+
+    private EmbroiderySlotProperties BasePropsFor(EmbroiderySlot slot) => slot == EmbroiderySlot.Front ? front : back;
+
+    private EmbroiderySlotStyle EntryFor(ThingStyleDef style)
+    {
+        if (styles == null)
+            return null;
+        
+        for (var i = 0; i < styles.Count; i++)
+        {
+            if (styles[i].style == style)
+                return styles[i];
+        }
+        return null;
+    }
+
+    public bool HasEntryFor(ThingStyleDef style) => EntryFor(style) != null;
 
     public override IEnumerable<string> ConfigErrors()
     {
         foreach (var error in base.ConfigErrors())
             yield return error;
 
-        if (front == null && back == null)
-            yield return $"no slot, needs {nameof(front)} and/or {nameof(back)}";
+        if (!AnySlot())
+            yield return $"no slot, needs {nameof(front)} and/or {nameof(back)}, here or in {nameof(styles)}";
 
         foreach (var error in SlotErrors(front, nameof(front)))
             yield return error;
         foreach (var error in SlotErrors(back, nameof(back)))
             yield return error;
+
+        if (styles == null)
+            yield break;
+        
+        for (var i = 0; i < styles.Count; i++)
+        {
+            var entry = styles[i];
+            if (entry.style == null)
+            {
+                yield return $"{nameof(styles)}: entry {i} has no {nameof(EmbroiderySlotStyle.style)}";
+                continue;
+            }
+
+            var name = $"{nameof(styles)} {entry.style.defName}";
+            for (var j = 0; j < i; j++)
+            {
+                if (styles[j].style == entry.style)
+                {
+                    yield return $"{name}: listed more than once";
+                    break;
+                }
+            }
+            foreach (var error in SlotErrors(entry.front, $"{name} {nameof(front)}"))
+                yield return error;
+            foreach (var error in SlotErrors(entry.back, $"{name} {nameof(back)}"))
+                yield return error;
+        }
+    }
+
+    private bool AnySlot()
+    {
+        if (front != null || back != null)
+            return true;
+        if (styles == null)
+            return false;
+        foreach (var entry in styles)
+        {
+            if (entry.front != null || entry.back != null)
+                return true;
+        }
+        return false;
     }
 
     private static IEnumerable<string> SlotErrors(EmbroiderySlotProperties props, string name)
@@ -84,6 +158,16 @@ public class EmbroiderySewnToClothing : DefModExtension
         foreach (var error in props.ConfigErrors())
             yield return $"{name}: {error}";
     }
+}
+
+public class EmbroiderySlotStyle
+{
+    public ThingStyleDef style;
+    public bool inheritDefault;
+    public EmbroiderySlotProperties front;
+    public EmbroiderySlotProperties back;
+
+    public EmbroiderySlotProperties PropsFor(EmbroiderySlot slot) => slot == EmbroiderySlot.Front ? front : back;
 }
 
 // size and place of a sewn trophy, offset from the body center (body mesh units, y unused)
@@ -170,7 +254,7 @@ public class CompSewnEmbroideries : ThingComp, IThingHolder
 
     public AwardedTrophy EmbroideryIn(EmbroiderySlot slot) => slot == EmbroiderySlot.Front ? front : back;
 
-    public bool HasSlot(EmbroiderySlot slot) => Extension?.HasSlot(slot) ?? false;
+    public bool HasSlot(EmbroiderySlot slot) => Extension?.HasSlot(slot, parent.StyleDef) ?? false;
 
     public bool AnySewn => front != null || back != null;
 
@@ -489,10 +573,12 @@ public static class SewnEmbroideryInjector
     {
         var tabType = typeof(ITab_TrophyRecord);
         var tab = InspectTabManager.GetSharedInstance(tabType);
+        var knownStyles = Prefs.DevMode ? KnownStylesByDef() : null;
 
         foreach (var def in DefDatabase<ThingDef>.AllDefsListForReading)
         {
-            if (def.GetModExtension<EmbroiderySewnToClothing>() == null)
+            var extension = def.GetModExtension<EmbroiderySewnToClothing>();
+            if (extension == null)
                 continue;
 
             if (!def.IsApparel)
@@ -517,7 +603,7 @@ public static class SewnEmbroideryInjector
 
             SewnEmbroideryUtility.SewableApparelDefs.Add(def);
             if (Prefs.DevMode)
-                Log.Message($"[TribalTrophies] {def.defName} accepts sewn embroideries.");
+                LogStyles(def, extension, knownStyles);
         }
 
         if (SewnEmbroideryUtility.SewableApparelDefs.Count == 0)
@@ -541,5 +627,77 @@ public static class SewnEmbroideryInjector
                 return true;
         }
         return false;
+    }
+
+    // dev mode: every style the clothing can get must have a styles entry, an empty one counts (= no slots)
+    private static void LogStyles(ThingDef def, EmbroiderySewnToClothing extension,
+        Dictionary<ThingDef, HashSet<ThingStyleDef>> knownStyles)
+    {
+        HashSet<ThingStyleDef> styles = null;
+        knownStyles?.TryGetValue(def, out styles);
+        if (styles == null || styles.Count == 0)
+        {
+            Log.Message($"[TribalTrophies] {def.defName} accepts sewn embroideries, no styles found.");
+            return;
+        }
+
+        var names = new List<string>();
+        foreach (var style in styles)
+            names.Add($"{style.defName} ({(extension.HasEntryFor(style) ? "entry" : "no entry")})");
+        Log.Message($"[TribalTrophies] {def.defName} accepts sewn embroideries, styles: {string.Join(", ", names)}.");
+
+        foreach (var style in styles)
+        {
+            if (extension.HasEntryFor(style))
+                continue;
+            
+            var fallback = style.wornGraphicPath.NullOrEmpty() ? "default slots" : "no slots";
+            Log.Warning($"[TribalTrophies] {def.defName}: style {style.defName} has no embroidery configuration, add a styles entry (empty = no slots); until then: {fallback}.");
+        }
+    }
+
+    private static Dictionary<ThingDef, HashSet<ThingStyleDef>> KnownStylesByDef()
+    {
+        var result = new Dictionary<ThingDef, HashSet<ThingStyleDef>>();
+
+        void Add(ThingDef def, ThingStyleDef style)
+        {
+            if (def == null || style == null)
+                return;
+            
+            if (!result.TryGetValue(def, out var set))
+                result[def] = set = new HashSet<ThingStyleDef>();
+            
+            set.Add(style);
+        }
+
+        foreach (var category in DefDatabase<StyleCategoryDef>.AllDefsListForReading)
+        {
+            if (category.thingDefStyles == null)
+                continue;
+            
+            foreach (var thingDefStyle in category.thingDefStyles)
+                Add(thingDefStyle.ThingDef, thingDefStyle.StyleDef);
+        }
+
+        foreach (var def in DefDatabase<ThingDef>.AllDefsListForReading)
+        {
+            if (def.randomStyle == null)
+                continue;
+            
+            foreach (var chance in def.randomStyle)
+                Add(def, chance.StyleDef);
+        }
+
+        foreach (var kind in DefDatabase<PawnKindDef>.AllDefsListForReading)
+        {
+            if (kind.specificApparelRequirements == null)
+                continue;
+            
+            foreach (var requirement in kind.specificApparelRequirements)
+                Add(requirement.ApparelDef, requirement.StyleDef);
+        }
+
+        return result;
     }
 }

@@ -479,6 +479,43 @@
 			</thingDefs>
 		</fixedIngredientFilter>
 	</RecipeDef>
-	
+
+	<RecipeDef ParentName="TribalTrophies_Trophy_Embroidery_OrnateRecipeBase">
+		<defName>TribalTrophies_Trophy_Embroidery_Recipe_BadgeOfTheCapableNoble</defName>
+		<label>embroidery: badge of a capable noble</label>
+		<jobString>Crafting an embroidery depicting the badge of a capable noble.</jobString>
+		<products>
+			<TribalTrophies_Trophy_Embroidery_BadgeOfTheCapableNoble>1</TribalTrophies_Trophy_Embroidery_BadgeOfTheCapableNoble>
+		</products>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs><li>Gold</li></thingDefs>
+				</filter>
+				<count>10</count> <!-- actually 100 -->
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Cloth</li>
+					</thingDefs>
+				</filter>
+				<count>100</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs><li>Dye</li></thingDefs>
+				</filter>
+				<count>10</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Gold</li>
+				<li>Cloth</li>
+				<li>Dye</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+	</RecipeDef>
 	
 </Defs>
