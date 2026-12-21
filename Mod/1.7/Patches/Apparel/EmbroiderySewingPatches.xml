@@ -603,6 +603,80 @@
                         </li>
                     </bodyTypes>
                 </back>
+                <styles>
+                    <li MayRequire="Gerrymon.GreekcoreStyle">
+                        <style>Greekcore_FlakVest</style>
+                        <inheritDefault>true</inheritDefault>
+                        <front>
+                            <bodyTypes>
+                                <li>
+                                    <bodyType>Fat</bodyType>
+                                    <scale>0.118</scale>
+                                    <offset>(0.325, 0, 0.091)</offset>
+                                    <rotation>-30</rotation>
+                                </li>
+                                <li>
+                                    <bodyType>Male</bodyType>
+                                    <scale>0.104</scale>
+                                    <offset>(0.242, 0, 0.049)</offset>
+                                    <rotation>-14</rotation>
+                                </li>
+                                <li>
+                                    <bodyType>Female</bodyType>
+                                    <scale>0.094</scale>
+                                    <offset>(0.214, 0, 0.022)</offset>
+                                    <rotation>-16</rotation>
+                                </li>
+                                <li>
+                                    <bodyType>Thin</bodyType>
+                                    <scale>0.111</scale>
+                                    <offset>(0.182, 0, 0.014)</offset>
+                                    <rotation>-27</rotation>
+                                </li>
+                                <li>
+                                    <bodyType>Hulk</bodyType>
+                                    <scale>0.16</scale>
+                                    <offset>(0.308, 0, 0.08)</offset>
+                                    <rotation>-23</rotation>
+                                </li>
+                            </bodyTypes>
+                        </front>
+                        <back>
+                            <bodyTypes>
+                                <li>
+                                    <bodyType>Male</bodyType>
+                                    <scale>0.101</scale>
+                                    <offset>(-0.235, 0, 0.063)</offset>
+                                    <rotation>25</rotation>
+                                </li>
+                                <li>
+                                    <bodyType>Female</bodyType>
+                                    <scale>0.11</scale>
+                                    <offset>(-0.211, 0, 0.011)</offset>
+                                    <rotation>28</rotation>
+                                </li>
+                                <li>
+                                    <bodyType>Thin</bodyType>
+                                    <scale>0.108</scale>
+                                    <offset>(-0.186, 0, 0.039)</offset>
+                                    <rotation>17</rotation>
+                                </li>
+                                <li>
+                                    <bodyType>Hulk</bodyType>
+                                    <scale>0.158</scale>
+                                    <offset>(-0.309, 0, 0.102)</offset>
+                                    <rotation>31</rotation>
+                                </li>
+                                <li>
+                                    <bodyType>Fat</bodyType>
+                                    <scale>0.155</scale>
+                                    <offset>(-0.302, 0, 0.081)</offset>
+                                    <rotation>35</rotation>
+                                </li>
+                            </bodyTypes>
+                        </back>
+                    </li>
+                </styles>
             </li>
         </value>
     </Operation>
@@ -673,6 +747,147 @@
                         </li>
                     </bodyTypes>
                 </back>
+                <styles>
+                    <li>
+                        <style>Spikecore_FlakJacket</style>
+                        <inheritDefault>false</inheritDefault>
+                        <front>
+                            <bodyTypes>
+                                <li>
+                                    <bodyType>Male</bodyType>
+                                    <scale>0.143</scale>
+                                    <offset>(0.231, 0, -0.158)</offset>
+                                    <rotation>-29</rotation>
+                                </li>
+                                <li>
+                                    <bodyType>Female</bodyType>
+                                    <scale>0.132</scale>
+                                    <offset>(0.211, 0, -0.104)</offset>
+                                    <rotation>-31</rotation>
+                                </li>
+                                <li>
+                                    <bodyType>Thin</bodyType>
+                                    <scale>0.112</scale>
+                                    <offset>(0.15, 0, -0.138)</offset>
+                                    <rotation>-42</rotation>
+                                </li>
+                                <li>
+                                    <bodyType>Hulk</bodyType>
+                                    <scale>0.214</scale>
+                                    <offset>(0.307, 0, -0.168)</offset>
+                                    <rotation>-28</rotation>
+                                </li>
+                                <li>
+                                    <bodyType>Fat</bodyType>
+                                    <scale>0.18</scale>
+                                    <offset>(0.293, 0, -0.139)</offset>
+                                    <rotation>-32</rotation>
+                                </li>
+                            </bodyTypes>
+                        </front>
+                        <back>
+                            <bodyTypes>
+                                <li>
+                                    <bodyType>Male</bodyType>
+                                    <scale>0.272</scale>
+                                    <offset>(0, 0, -0.156)</offset>
+                                </li>
+                                <li>
+                                    <bodyType>Female</bodyType>
+                                    <scale>0.215</scale>
+                                    <offset>(0, 0, -0.119)</offset>
+                                </li>
+                                <li>
+                                    <bodyType>Thin</bodyType>
+                                    <scale>0.208</scale>
+                                    <offset>(0, 0, -0.006)</offset>
+                                </li>
+                                <li>
+                                    <bodyType>Hulk</bodyType>
+                                    <scale>0.365</scale>
+                                    <offset>(0, 0, -0.206)</offset>
+                                </li>
+                                <li>
+                                    <bodyType>Fat</bodyType>
+                                    <scale>0.343</scale>
+                                    <offset>(0, 0, -0.186)</offset>
+                                </li>
+                            </bodyTypes>
+                        </back>
+                    </li>
+                    <li MayRequire="Gerrymon.GreekcoreStyle">
+                        <style>Greekcore_FlakJacket</style>
+                        <inheritDefault>true</inheritDefault>
+                        <front>
+                            <bodyTypes>
+                                <li>
+                                    <bodyType>Fat</bodyType>
+                                    <scale>0.144</scale>
+                                    <offset>(0.306, 0, 0.075)</offset>
+                                    <rotation>-30</rotation>
+                                </li>
+                                <li>
+                                    <bodyType>Male</bodyType>
+                                    <scale>0.104</scale>
+                                    <offset>(0.242, 0, 0.049)</offset>
+                                    <rotation>-14</rotation>
+                                </li>
+                                <li>
+                                    <bodyType>Female</bodyType>
+                                    <scale>0.094</scale>
+                                    <offset>(0.214, 0, 0.022)</offset>
+                                    <rotation>-16</rotation>
+                                </li>
+                                <li>
+                                    <bodyType>Thin</bodyType>
+                                    <scale>0.111</scale>
+                                    <offset>(0.182, 0, 0.014)</offset>
+                                    <rotation>-27</rotation>
+                                </li>
+                                <li>
+                                    <bodyType>Hulk</bodyType>
+                                    <scale>0.16</scale>
+                                    <offset>(0.308, 0, 0.08)</offset>
+                                    <rotation>-23</rotation>
+                                </li>
+                            </bodyTypes>
+                        </front>
+                        <back>
+                            <bodyTypes>
+                                <li>
+                                    <bodyType>Male</bodyType>
+                                    <scale>0.101</scale>
+                                    <offset>(-0.235, 0, 0.063)</offset>
+                                    <rotation>25</rotation>
+                                </li>
+                                <li>
+                                    <bodyType>Female</bodyType>
+                                    <scale>0.11</scale>
+                                    <offset>(-0.211, 0, 0.011)</offset>
+                                    <rotation>28</rotation>
+                                </li>
+                                <li>
+                                    <bodyType>Thin</bodyType>
+                                    <scale>0.108</scale>
+                                    <offset>(-0.186, 0, 0.039)</offset>
+                                    <rotation>17</rotation>
+                                </li>
+                                <li>
+                                    <bodyType>Hulk</bodyType>
+                                    <scale>0.158</scale>
+                                    <offset>(-0.309, 0, 0.102)</offset>
+                                    <rotation>31</rotation>
+                                </li>
+                                <li>
+                                    <bodyType>Fat</bodyType>
+                                    <scale>0.155</scale>
+                                    <offset>(-0.302, 0, 0.081)</offset>
+                                    <rotation>35</rotation>
+                                </li>
+                            </bodyTypes>
+                        </back>
+                    </li>
+                </styles>
             </li>
         </value>
     </Operation>
