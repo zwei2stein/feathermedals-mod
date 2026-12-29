@@ -6,6 +6,7 @@ using Verse;
 
 namespace TribalTrophies;
 
+//TODO: Replace with dependency to BackstoryDef Extensions mod library
 public class BackstoryHediffExtension : DefModExtension
 {
     public List<BackstoryHediff> hediffs = new();
