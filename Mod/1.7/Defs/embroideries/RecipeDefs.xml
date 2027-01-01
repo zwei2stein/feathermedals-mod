@@ -517,5 +517,88 @@
 			</thingDefs>
 		</fixedIngredientFilter>
 	</RecipeDef>
+
+	<RecipeDef ParentName="TribalTrophies_Trophy_Embroidery_OrnateRecipeBase">
+		<defName>TribalTrophies_Trophy_Embroidery_Recipe_BadgeOfTheEmissary</defName>
+		<label>embroidery: badge of the emissary</label>
+		<jobString>Crafting an embroidery depicting the badge of the emissary.</jobString>
+		<products>
+			<TribalTrophies_Trophy_Embroidery_BadgeOfTheEmissary>1</TribalTrophies_Trophy_Embroidery_BadgeOfTheEmissary>
+		</products>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs><li>Gold</li></thingDefs>
+				</filter>
+				<count>10</count> <!-- actually 100 -->
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Cloth</li>
+					</thingDefs>
+				</filter>
+				<count>100</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs><li>Dye</li></thingDefs>
+				</filter>
+				<count>10</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Gold</li>
+				<li>Cloth</li>
+				<li>Dye</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+	</RecipeDef>
+
+	<RecipeDef ParentName="TribalTrophies_Trophy_Embroidery_SimpleRecipeBase">
+		<defName>TribalTrophies_Trophy_Embroidery_Recipe_BadgeOfTheUnprovenNoble</defName>
+		<label>embroidery: badge of the unproven noble</label>
+		<jobString>Crafting an embroidery depicting the badge of the unproven noble.</jobString>
+		<products>
+			<TribalTrophies_Trophy_Embroidery_BadgeOfTheUnprovenNoble>1</TribalTrophies_Trophy_Embroidery_BadgeOfTheUnprovenNoble>
+		</products>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs><li>Silver</li></thingDefs>
+				</filter>
+				<count>10</count> <!-- actually 100 -->
+			</li>
+			<li>
+				<filter>
+					<thingDefs><li>TribalTrophies_Trophy_Feather_Precursor_PristineFeather</li></thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Cloth</li>
+					</thingDefs>
+				</filter>
+				<count>100</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs><li>Dye</li></thingDefs>
+				</filter>
+				<count>10</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Silver</li>
+				<li>TribalTrophies_Trophy_Feather_Precursor_PristineFeather</li>
+				<li>Cloth</li>
+				<li>Dye</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+	</RecipeDef>
 	
 </Defs>

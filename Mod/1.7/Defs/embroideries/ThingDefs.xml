@@ -645,6 +645,8 @@
 		<modExtensions>
 			<li Class="TribalTrophies.TrophyExtension">
 				<kind>TribalTrophies_TrophyKind_Embroidery</kind>
+				<honorOnAdorning>1</honorOnAdorning>
+				<honorFaction>Empire</honorFaction>
 				<removesTraits>
 					<li MayRequire="Ludeon.RimWorld.Biotech">
 						<trait>Recluse</trait>
@@ -670,13 +672,104 @@
 		</modExtensions>
 		<uiOrder>20</uiOrder>
 	</ThingDef>
+
+	<ThingDef ParentName="TribalTrophies_Embroidery_BaseOrnate">
+		<defName>TribalTrophies_Trophy_Embroidery_BadgeOfTheEmissary</defName>
+		<label>embroidery: badge of the emissary</label>
+		<description>Embroidery depicting badge of the emissary, awarded to a trusted negotiator.</description>
+		<graphicData>
+			<texPath>Things/Embroideries/BadgeOfTheEmissary</texPath>
+		</graphicData>
+		<equippedStatOffsets>
+			<MentalBreakThreshold>0.1</MentalBreakThreshold>
+			<SocialImpact>0.10</SocialImpact>
+			<NegotiationAbility>0.10</NegotiationAbility>
+			<PsychicEntropyRecoveryRate>0.05</PsychicEntropyRecoveryRate>
+			<EBSG_PsyfocusFallRateFactor MayRequire="EBSG.Framework">-0.05</EBSG_PsyfocusFallRateFactor>
+		</equippedStatOffsets>
+		<modExtensions>
+			<li Class="TribalTrophies.TrophyExtension">
+				<kind>TribalTrophies_TrophyKind_Embroidery</kind>
+				<honorOnAdorning>1</honorOnAdorning>
+				<honorFaction>Empire</honorFaction>
+				<removesTraits>
+					<li>
+						<trait>AnnoyingVoice</trait>
+						<chance>0.05</chance>
+					</li>
+					<li>
+						<trait>Wimp</trait>
+						<chance>0.1</chance>
+					</li>
+				</removesTraits>
+				<addsTraits>
+					<li MayRequire="zal.illithid">
+						<trait>GS_TArrogant</trait>
+						<chance>0.02</chance>
+					</li>
+					<li>
+						<trait>NaturalMood</trait>
+						<degree>2</degree>
+						<chance>0.02</chance>
+					</li>
+				</addsTraits>
+			</li>
+		</modExtensions>
+		<uiOrder>20</uiOrder>
+	</ThingDef>
+
+	<ThingDef ParentName="TribalTrophies_Embroidery_BaseSimple">
+		<defName>TribalTrophies_Trophy_Embroidery_BadgeOfTheUnprovenNoble</defName>
+		<label>embroidery: badge of the unproven noble</label>
+		<description>Embroidery depicting badge of the unproven noble, awarded to a noble with great potential.</description>
+		<graphicData>
+			<texPath>Things/Embroideries/BadgeOfTheUnprovenNoble</texPath>
+		</graphicData>
+		<equippedStatOffsets>
+			<MentalBreakThreshold>0.02</MentalBreakThreshold>
+			<SocialImpact>0.05</SocialImpact>
+			<PsychicSensitivity>0.05</PsychicSensitivity>
+			<ReadingSpeed>0.05</ReadingSpeed>
+			<ResearchSpeed>0.02</ResearchSpeed>
+		</equippedStatOffsets>
+		<modExtensions>
+			<li Class="TribalTrophies.TrophyExtension">
+				<kind>TribalTrophies_TrophyKind_Embroidery</kind>
+				<honorOnAdorning>1</honorOnAdorning>
+				<honorFaction>Empire</honorFaction>
+				<removesTraits>
+					<li>
+						<trait>PsychicSensitivity</trait>
+						<degree>-2</degree>
+						<chance>0.05</chance>
+					</li>
+					<li>
+						<trait>Nerves</trait>
+						<degree>-1</degree>
+						<chance>0.1</chance>
+					</li>
+				</removesTraits>
+				<addsTraits>
+					<li MayRequire="zal.illithid">
+						<trait>GS_TArrogant</trait>
+						<chance>0.02</chance>
+					</li>
+					<li>
+						<trait>FastLearner</trait>
+						<chance>0.02</chance>
+					</li>
+					<li MayRequire="DimonSever000.FactionLanguages">
+						<trait>Polyglot</trait>
+						<chance>0.10</chance>
+					</li>
+				</addsTraits>
+			</li>
+		</modExtensions>
+		<uiOrder>20</uiOrder>
+	</ThingDef>
 	
 	<!--
 	TODO:
-
-	.png
-	BadgeOfTheEmissary.png
-	BadgeOfTheUnprovenNoble.png
 	BadgeOfTheWisestNoble.png
 	OrderOfTheForest.png
 	
